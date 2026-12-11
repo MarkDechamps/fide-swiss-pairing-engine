@@ -52,15 +52,24 @@ class ArchitectureTest {
                             && !c.getPackageName().equals("io.github.markdechamps.fideswiss.pairing")
                             && !c.getPackageName().equals("io.github.markdechamps.fideswiss.standings")));
 
+    private static void assertWiredAsDesigned() {
+        assertThat(dependenciesOf(BASE + ".adapter.web.HomeController")).contains(BASE + ".application.GetAppInfo");
+        assertThat(dependenciesOf(BASE + ".adapter.persistence.InMemoryAppInfoAdapter"))
+                .contains(BASE + ".application.AppInfoPort");
+        assertThat(dependenciesOf(BASE + ".application.GetAppInfo")).contains(BASE + ".application.AppInfoPort");
+    }
+
     @Test
     @Tag("AC-4")
     void AC_4_the_app_has_classes_to_check() {
+        assertWiredAsDesigned();
         assertThat(APP.size()).isGreaterThan(5);
     }
 
     @Test
     @Tag("AC-4")
     void AC_4_domain_depends_on_no_spring_application_adapter_or_web_classes() {
+        assertWiredAsDesigned();
         domainIsPure(BASE + ".domain..").check(APP);
         assertThat(APP.stream().filter(c -> c.getPackageName().startsWith(BASE + ".domain")).count())
                 .isGreaterThan(0);
@@ -75,6 +84,7 @@ class ArchitectureTest {
     @Test
     @Tag("AC-4")
     void AC_4_application_does_not_depend_on_adapters() {
+        assertWiredAsDesigned();
         APPLICATION_DOES_NOT_USE_ADAPTERS.check(APP);
     }
 
@@ -110,6 +120,7 @@ class ArchitectureTest {
     @Test
     @Tag("AC-4")
     void AC_4_source_packages_are_exactly_domain_application_and_the_two_adapters() {
+        assertWiredAsDesigned();
         Set<String> packages = APP.stream()
                 .map(c -> c.getPackageName())
                 .filter(p -> !p.equals(BASE))
@@ -123,6 +134,7 @@ class ArchitectureTest {
     @Test
     @Tag("AC-4")
     void AC_4_rules_fail_when_a_dependency_is_violated() {
+        assertWiredAsDesigned();
         JavaClasses violating = new ClassFileImporter().importPackages(BASE + ".fixture");
 
         assertThatThrownBy(() -> domainIsPure(BASE + ".fixture.domain..").check(violating))

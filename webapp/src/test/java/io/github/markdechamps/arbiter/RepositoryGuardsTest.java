@@ -21,6 +21,7 @@ class RepositoryGuardsTest {
     void AC_1_webapp_is_not_a_module_of_the_root_pom_and_has_a_spring_boot_parent() throws IOException {
         assertThat(read("pom.xml")).doesNotContain("<module>webapp</module>");
         assertThat(read("webapp/pom.xml")).contains("spring-boot-starter-parent");
+        assertThat(ROOT.resolve("webapp/src/main/resources/templates/home.html")).exists();
     }
 
     @Test
@@ -50,6 +51,9 @@ class RepositoryGuardsTest {
     @Test
     @Tag("AC-7")
     void AC_7_pom_has_no_security_or_persistence_dependencies() throws IOException {
+        assertThat(new io.github.markdechamps.arbiter.adapter.persistence.InMemoryAppInfoAdapter().libraryVersion())
+                .as("the only persistence is the working in-memory adapter")
+                .isNotNull();
         assertThat(read("webapp/pom.xml"))
                 .doesNotContain("spring-security", "starter-data", "starter-jdbc", "starter-jpa", "hibernate");
     }
