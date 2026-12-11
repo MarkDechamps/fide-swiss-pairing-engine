@@ -61,15 +61,15 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_the_app_has_classes_to_check() {
+    @Tag("skeleton-4")
+    void skeleton_4_the_app_has_classes_to_check() {
         assertWiredAsDesigned();
         assertThat(APP.size()).isGreaterThan(5);
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_domain_depends_on_no_spring_application_adapter_or_web_classes() {
+    @Tag("skeleton-4")
+    void skeleton_4_domain_depends_on_no_spring_application_adapter_or_web_classes() {
         assertWiredAsDesigned();
         domainIsPure(BASE + ".domain..").check(APP);
         assertThat(APP.stream().filter(c -> c.getPackageName().startsWith(BASE + ".domain")).count())
@@ -83,15 +83,15 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_application_does_not_depend_on_adapters() {
+    @Tag("skeleton-4")
+    void skeleton_4_application_does_not_depend_on_adapters() {
         assertWiredAsDesigned();
         APPLICATION_DOES_NOT_USE_ADAPTERS.check(APP);
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_adapters_depend_inward_only() {
+    @Tag("skeleton-4")
+    void skeleton_4_adapters_depend_inward_only() {
         assertThat(dependenciesOf(BASE + ".adapter.web.HomeController"))
                 .as("the controller calls the GetAppInfo use case")
                 .contains(BASE + ".application.GetAppInfo");
@@ -104,8 +104,8 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_app_code_uses_only_the_library_public_api() {
+    @Tag("skeleton-4")
+    void skeleton_4_app_code_uses_only_the_library_public_api() {
         assertThat(dependenciesOf(BASE + ".application.GetAppInfo"))
                 .as("the use case reads the version through the port")
                 .contains(BASE + ".application.AppInfoPort", BASE + ".application.AppInfo");
@@ -119,8 +119,8 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_source_packages_are_exactly_domain_application_and_the_two_adapters() {
+    @Tag("skeleton-4")
+    void skeleton_4_source_packages_are_exactly_domain_application_and_the_two_adapters() {
         assertWiredAsDesigned();
         Set<String> packages = APP.stream()
                 .map(c -> c.getPackageName())
@@ -133,8 +133,8 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_rules_fail_when_a_dependency_is_violated() {
+    @Tag("skeleton-4")
+    void skeleton_4_rules_fail_when_a_dependency_is_violated() {
         assertWiredAsDesigned();
         JavaClasses violating = new ClassFileImporter().importPackages(BASE + ".fixture");
 
