@@ -1,0 +1,41 @@
+package io.github.markdechamps.arbiter.adapter.web;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+class HomeControllerTest {
+
+    @LocalServerPort
+    int port;
+
+    private HttpResponse<String> getHome() throws Exception {
+        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/")).build();
+        return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+    }
+
+    @Test
+    @Tag("AC-2")
+    void AC_2_home_is_public_html_rendered_with_a_shadleaf_card() throws Exception {
+        HttpResponse<String> response = getHome();
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.headers().firstValue("Content-Type")).hasValueSatisfying(v -> assertThat(v)
+                .startsWith("text/html"));
+        assertThat(response.body()).contains("data-testid=\"home-card\"").contains("<title>Arbiter</title>");
+    }
+
+    @Test
+    @Tag("AC-3")
+    void AC_3_home_card_shows_the_library_version() throws Exception {
+        assertThat(getHome().body()).containsPattern("(?s)data-testid=\"home-card\".*0\\.1\\.0-SNAPSHOT");
+    }
+}

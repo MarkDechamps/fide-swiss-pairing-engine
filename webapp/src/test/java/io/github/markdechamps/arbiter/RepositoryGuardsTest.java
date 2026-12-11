@@ -1,0 +1,48 @@
+package io.github.markdechamps.arbiter;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
+class RepositoryGuardsTest {
+
+    private static final Path ROOT = Path.of("..").toAbsolutePath().normalize();
+
+    private static String read(String relative) throws IOException {
+        return Files.readString(ROOT.resolve(relative));
+    }
+
+    @Test
+    @Tag("AC-1")
+    void AC_1_webapp_is_not_a_module_of_the_root_pom_and_has_a_spring_boot_parent() throws IOException {
+        assertThat(read("pom.xml")).doesNotContain("<module>webapp</module>");
+        assertThat(read("webapp/pom.xml")).contains("spring-boot-starter-parent");
+    }
+
+    @Test
+    @Tag("AC-6")
+    void AC_6_webapp_workflow_runs_the_three_steps_in_order() throws IOException {
+        assertThat(ROOT.resolve(".github/workflows/webapp.yml")).exists();
+        String wf = read(".github/workflows/webapp.yml");
+
+        assertThat(wf).contains("push:", "pull_request:", "webapp/**", ".github/workflows/webapp.yml");
+        assertThat(wf).contains("ubuntu-latest", "temurin", "java-version: 25", "cache: maven");
+        int install = wf.indexOf("./mvnw -B -q -pl core -am install -DskipTests");
+        int playwright = wf.indexOf("install --with-deps chromium");
+        int verify = wf.indexOf("./mvnw -B -f webapp/pom.xml verify");
+        assertThat(install).isNotNegative();
+        assertThat(playwright).isGreaterThan(install);
+        assertThat(verify).isGreaterThan(playwright);
+    }
+
+    @Test
+    @Tag("AC-7")
+    void AC_7_pom_has_no_security_or_persistence_dependencies() throws IOException {
+        assertThat(read("webapp/pom.xml"))
+                .doesNotContain("spring-security", "starter-data", "starter-jdbc", "starter-jpa", "hibernate");
+    }
+}
