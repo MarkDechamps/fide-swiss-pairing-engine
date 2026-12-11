@@ -143,6 +143,7 @@
                 </executions>
                 <configuration>
                     <argLine>-Djava.io.tmpdir=${project.build.directory}</argLine>
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                     <systemPropertyVariables>
                         <webapp.port>${webapp.port}</webapp.port>
                     </systemPropertyVariables>

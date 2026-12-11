@@ -34,6 +34,8 @@ class ResultCodeTest {
     @Tag("AC-2")
     @ValueSource(strings = {"", "x", "3", "f3", "11", "1-0", "dd"})
     void AC_2_unknown_code_is_rejected(String code) {
+        assertThat(ResultCode.parse("1")).as("a known code is accepted").isPresent();
+
         Optional<Outcome> parsed = ResultCode.parse(code);
 
         assertThat(parsed).isEmpty();
