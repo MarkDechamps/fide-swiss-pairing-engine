@@ -38,4 +38,20 @@ class HomeControllerTest {
     void AC_3_home_card_shows_the_library_version() throws Exception {
         assertThat(getHome().body()).containsPattern("(?s)data-testid=\"home-card\".*0\\.1\\.0-SNAPSHOT");
     }
+
+    @Test
+    @Tag("AC-5")
+    void AC_5_home_page_title_is_exactly_arbiter_and_card_is_present() throws Exception {
+        assertThat(getHome().body()).containsPattern("<title>Arbiter</title>").contains("data-testid=\"home-card\"");
+    }
+
+    @Test
+    @Tag("AC-7")
+    void AC_7_home_needs_no_login_and_offers_no_tournament_feature() throws Exception {
+        HttpResponse<String> response = getHome();
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.headers().firstValue("WWW-Authenticate")).isEmpty();
+        assertThat(response.body().toLowerCase()).doesNotContain("type=\"password\"", "login", "<form");
+    }
 }

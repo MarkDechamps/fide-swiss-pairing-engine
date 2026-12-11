@@ -45,10 +45,12 @@ class ArchitectureTest {
             .that()
             .resideInAPackage(BASE + "..")
             .should()
-            .dependOnClassesThat()
-            .resideInAnyPackage("io.github.markdechamps.fideswiss..internal..", "io.github.markdechamps.fideswiss.tiebreak..",
-                    "io.github.markdechamps.fideswiss.doubleswiss..")
-            .allowEmptyShould(true);
+            .dependOnClassesThat(com.tngtech.archunit.base.DescribedPredicate.describe(
+                    "are internal to the library (not tournament, pairing or standings)",
+                    c -> c.getPackageName().startsWith("io.github.markdechamps.fideswiss")
+                            && !c.getPackageName().equals("io.github.markdechamps.fideswiss.tournament")
+                            && !c.getPackageName().equals("io.github.markdechamps.fideswiss.pairing")
+                            && !c.getPackageName().equals("io.github.markdechamps.fideswiss.standings")));
 
     @Test
     @Tag("AC-4")
@@ -64,6 +66,12 @@ class ArchitectureTest {
                 .isGreaterThan(0);
     }
 
+    private static Set<String> dependenciesOf(String className) {
+        return APP.get(className).getDirectDependenciesFromSelf().stream()
+                .map(d -> d.getTargetClass().getName())
+                .collect(Collectors.toSet());
+    }
+
     @Test
     @Tag("AC-4")
     void AC_4_application_does_not_depend_on_adapters() {
@@ -73,6 +81,12 @@ class ArchitectureTest {
     @Test
     @Tag("AC-4")
     void AC_4_adapters_depend_inward_only() {
+        assertThat(dependenciesOf(BASE + ".adapter.web.HomeController"))
+                .as("the controller calls the GetAppInfo use case")
+                .contains(BASE + ".application.GetAppInfo");
+        assertThat(dependenciesOf(BASE + ".adapter.persistence.InMemoryAppInfoAdapter"))
+                .as("the adapter implements the outbound port")
+                .contains(BASE + ".application.AppInfoPort");
         PERSISTENCE_DOES_NOT_USE_WEB.check(APP);
         noClasses().that().resideInAPackage(BASE + ".adapter.web..").should().dependOnClassesThat()
                 .resideInAPackage(BASE + ".adapter.persistence..").check(APP);
@@ -81,6 +95,15 @@ class ArchitectureTest {
     @Test
     @Tag("AC-4")
     void AC_4_app_code_uses_only_the_library_public_api() {
+        assertThat(dependenciesOf(BASE + ".application.GetAppInfo"))
+                .as("the use case reads the version through the port")
+                .contains(BASE + ".application.AppInfoPort", BASE + ".application.AppInfo");
+        assertThat(APP.stream()
+                        .filter(c -> c.getPackageName().startsWith(BASE + ".adapter.persistence"))
+                        .flatMap(c -> c.getDirectDependenciesFromSelf().stream())
+                        .map(d -> d.getTargetClass().getPackageName()))
+                .as("the in-memory adapter reads the version from the library's public API")
+                .anyMatch(p -> p.startsWith("io.github.markdechamps.fideswiss"));
         ONLY_PUBLIC_LIBRARY_API.check(APP);
     }
 

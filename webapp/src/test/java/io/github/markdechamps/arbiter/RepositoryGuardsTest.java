@@ -24,6 +24,14 @@ class RepositoryGuardsTest {
     }
 
     @Test
+    @Tag("AC-1")
+    void AC_1_webapp_is_a_runnable_single_module_with_layout_and_home_templates() throws IOException {
+        assertThat(read("webapp/pom.xml")).doesNotContain("<modules>");
+        assertThat(ROOT.resolve("webapp/src/main/resources/templates/layout.html")).exists();
+        assertThat(ROOT.resolve("webapp/src/main/resources/templates/home.html")).exists();
+    }
+
+    @Test
     @Tag("AC-6")
     void AC_6_webapp_workflow_runs_the_three_steps_in_order() throws IOException {
         assertThat(ROOT.resolve(".github/workflows/webapp.yml")).exists();
