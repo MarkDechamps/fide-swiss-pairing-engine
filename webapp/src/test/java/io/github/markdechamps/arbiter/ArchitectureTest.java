@@ -46,11 +46,12 @@ class ArchitectureTest {
             .resideInAPackage(BASE + "..")
             .should()
             .dependOnClassesThat(com.tngtech.archunit.base.DescribedPredicate.describe(
-                    "are internal to the library (not tournament, pairing or standings)",
+                    "are internal to the library (not tournament, pairing, standings or trf)",
                     c -> c.getPackageName().startsWith("io.github.markdechamps.fideswiss")
                             && !c.getPackageName().equals("io.github.markdechamps.fideswiss.tournament")
                             && !c.getPackageName().equals("io.github.markdechamps.fideswiss.pairing")
-                            && !c.getPackageName().equals("io.github.markdechamps.fideswiss.standings")));
+                            && !c.getPackageName().equals("io.github.markdechamps.fideswiss.standings")
+                            && !c.getPackageName().equals("io.github.markdechamps.fideswiss.trf")));
 
     private static void assertWiredAsDesigned() {
         assertThat(dependenciesOf(BASE + ".adapter.web.HomeController")).contains(BASE + ".application.GetAppInfo");

@@ -1,8 +1,10 @@
 package io.github.markdechamps.arbiter;
 
 import io.github.markdechamps.arbiter.adapter.persistence.InMemoryAppInfoAdapter;
+import io.github.markdechamps.arbiter.adapter.persistence.InMemoryTournamentAdapter;
 import io.github.markdechamps.arbiter.application.AppInfoPort;
 import io.github.markdechamps.arbiter.application.GetAppInfo;
+import io.github.markdechamps.arbiter.application.TournamentRepository;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -21,5 +23,10 @@ public class ArbiterApplication {
     @Bean
     GetAppInfo getAppInfo(AppInfoPort port) {
         return new GetAppInfo(port);
+    }
+
+    @Bean
+    TournamentRepository tournamentRepository() {
+        return new InMemoryTournamentAdapter();
     }
 }

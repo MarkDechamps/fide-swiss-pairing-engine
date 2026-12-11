@@ -22,6 +22,8 @@ jobs:
           cache: maven
       - name: Install library core
         run: ./mvnw -B -q -pl core -am install -DskipTests
+      - name: Install library trf
+        run: ./mvnw -B -q -pl trf -am install -DskipTests
       - name: Install Playwright browser
         run: ./mvnw -B -q -f webapp/pom.xml exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.classpathScope=test -D exec.args="install --with-deps chromium"
       - name: Verify web app
