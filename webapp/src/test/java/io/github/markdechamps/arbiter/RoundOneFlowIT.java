@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -22,6 +23,7 @@ class RoundOneFlowIT {
 
     @Test
     @Tag("AC-7")
+    @DisplayName("AC-7 the arbiter requests round 1 pairing and publishes it")
     void AC_7_the_arbiter_requests_round_1_pairing_and_publishes_it() {
         String port = System.getProperty("webapp.port");
         assertThat(port).as("webapp.port set by failsafe").isNotBlank();
