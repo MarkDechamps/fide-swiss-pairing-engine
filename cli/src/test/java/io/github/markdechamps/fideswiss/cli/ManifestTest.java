@@ -80,7 +80,7 @@ class ManifestTest {
             var fields = lastRow(manifest).split("\t", -1);
 
             assertThat(fields[0]).isEqualTo("0");
-            assertThat(fields[1]).isEqualTo(seed.toString());
+            assertThat(fields[1]).isEqualTo("7");
             assertThat(fields[2]).isEqualTo("skipped in round 3");
         }
     }
@@ -96,7 +96,10 @@ class ManifestTest {
             var manifest = new Manifest();
             manifest.add(0, skipped(acceleration));
 
-            assertThat(lastRow(manifest).split("\t", -1)[15]).isEqualTo(name);
+            var header = manifest.text().split("\n")[0].split("\t", -1);
+            var column = java.util.Arrays.asList(header).indexOf("acceleration");
+
+            assertThat(lastRow(manifest).split("\t", -1)[column]).isEqualTo(name);
         }
     }
 
