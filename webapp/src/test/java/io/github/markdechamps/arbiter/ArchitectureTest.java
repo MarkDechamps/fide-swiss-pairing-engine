@@ -140,4 +140,20 @@ class ArchitectureTest {
         assertThatThrownBy(() -> domainIsPure(BASE + ".fixture.domain..").check(violating))
                 .isInstanceOf(AssertionError.class);
     }
+
+    @Test
+    @Tag("AC-7")
+    void AC_7_profiles_are_read_through_an_application_port_not_the_library_or_an_adapter() {
+        assertThat(APP.contain(BASE + ".application.ProfileCatalogue")).isTrue();
+        assertThat(dependenciesOf(BASE + ".application.CreateTournament"))
+                .contains(BASE + ".application.ProfileCatalogue");
+        assertThat(APP.stream()
+                        .filter(c -> c.getPackageName().startsWith(BASE + ".adapter.persistence"))
+                        .flatMap(c -> c.getAllRawInterfaces().stream())
+                        .map(i -> i.getName()))
+                .as("an adapter implements the catalogue port")
+                .contains(BASE + ".application.ProfileCatalogue");
+        noClasses().that().resideInAPackage(BASE + ".adapter.web..").should().dependOnClassesThat()
+                .resideInAPackage("io.github.markdechamps.fideswiss..").check(APP);
+    }
 }
