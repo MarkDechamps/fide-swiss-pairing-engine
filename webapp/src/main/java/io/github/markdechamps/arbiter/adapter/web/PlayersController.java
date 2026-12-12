@@ -44,7 +44,7 @@ public class PlayersController {
             registerPlayer.execute(form.toDetails());
             return REDIRECT;
         } catch (InvalidPlayerException e) {
-            return render(model, form, -1, Map.of(e.field(), e.getMessage()));
+            return render(model, form, -1, e.errors());
         } catch (DomainException e) {
             return REDIRECT;
         }
@@ -56,7 +56,7 @@ public class PlayersController {
             editPlayer.execute(id, form.toDetails());
             return REDIRECT;
         } catch (InvalidPlayerException e) {
-            return render(model, form, id, Map.of(e.field(), e.getMessage()));
+            return render(model, form, id, e.errors());
         } catch (DomainException e) {
             return REDIRECT;
         }

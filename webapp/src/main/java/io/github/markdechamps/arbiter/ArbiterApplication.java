@@ -41,18 +41,18 @@ public class ArbiterApplication {
     }
 
     @Bean
-    RegisterPlayer registerPlayer(TournamentPort tournaments, ClockPort clock) {
-        return new RegisterPlayer(tournaments, clock);
+    RegisterPlayer registerPlayer(TournamentPort tournaments, ClockPort clock, TournamentLog log) {
+        return new RegisterPlayer(tournaments, clock, log);
     }
 
     @Bean
-    EditPlayer editPlayer(TournamentPort tournaments, ClockPort clock) {
-        return new EditPlayer(tournaments, clock);
+    EditPlayer editPlayer(TournamentPort tournaments, ClockPort clock, TournamentLog log) {
+        return new EditPlayer(tournaments, clock, log);
     }
 
     @Bean
-    RemovePlayer removePlayer(TournamentPort tournaments, ClockPort clock) {
-        return new RemovePlayer(tournaments, clock);
+    RemovePlayer removePlayer(TournamentPort tournaments, ClockPort clock, TournamentLog log) {
+        return new RemovePlayer(tournaments, clock, log);
     }
 
     @Bean

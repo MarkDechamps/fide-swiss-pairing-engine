@@ -2,6 +2,7 @@ package io.github.markdechamps.arbiter.adapter.persistence;
 
 import io.github.markdechamps.arbiter.application.TournamentPort;
 import io.github.markdechamps.arbiter.application.TournamentRepository;
+import io.github.markdechamps.arbiter.domain.Lifecycle;
 import io.github.markdechamps.arbiter.domain.Tournament;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +32,16 @@ public class InMemoryTournamentAdapter implements TournamentPort, TournamentRepo
                 tournaments.set(i, tournament);
                 return;
             }
+        }
+        if (tournament.id() != null) {
+            // Players registered before any Tournament existed move onto the first real one.
+            tournaments.removeIf(held -> {
+                if (held.id() != null) {
+                    return false;
+                }
+                tournament.adoptLog(held.log());
+                return held.lifecycle() == Lifecycle.PREPARING;
+            });
         }
         tournaments.add(tournament);
     }

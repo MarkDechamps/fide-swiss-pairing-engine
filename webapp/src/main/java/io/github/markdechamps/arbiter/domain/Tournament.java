@@ -120,6 +120,13 @@ public class Tournament {
         log.add(new PlayerRemoved(at, requirePlayer(playerId)));
     }
 
+    /** Takes over the Arbiter Actions logged on a stand-in Tournament, when this one has none of its own. */
+    public synchronized void adoptLog(List<ArbiterAction> actions) {
+        if (log.isEmpty()) {
+            log.addAll(actions);
+        }
+    }
+
     /** Ordered by rating descending, then name ascending; unrated last. */
     public synchronized List<Player> players() {
         return roster().values().stream().sorted(LISTING_ORDER).toList();
