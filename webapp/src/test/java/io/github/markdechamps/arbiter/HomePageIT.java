@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 class HomePageIT {
 
     @Test
-    @Tag("WS-AC-5")
-    void WS_AC_5_home_page_has_title_arbiter_and_a_visible_home_card() {
+    @Tag("SKELETON-5")
+    void SKELETON_5_home_page_has_title_arbiter_and_a_visible_home_card() {
         String port = System.getProperty("webapp.port");
         assertThat(port).as("webapp.port set by failsafe").isNotBlank();
 

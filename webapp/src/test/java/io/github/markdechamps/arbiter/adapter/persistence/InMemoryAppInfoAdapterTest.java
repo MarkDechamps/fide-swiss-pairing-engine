@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Test;
 class InMemoryAppInfoAdapterTest {
 
     @Test
-    @Tag("WS-AC-3")
-    void WS_AC_3_reports_the_library_core_dependency_version() {
+    @Tag("SKELETON-3")
+    void SKELETON_3_reports_the_library_core_dependency_version() {
         assertThat(new InMemoryAppInfoAdapter().libraryVersion()).isEqualTo(new LibraryVersion("0.1.0-SNAPSHOT"));
     }
 }
