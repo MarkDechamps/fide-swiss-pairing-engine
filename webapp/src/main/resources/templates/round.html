@@ -1,0 +1,63 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<main>
+<h1 th:text="'Round ' + ${r.number}">Round</h1>
+<nav>
+  <a th:href="@{/tournaments/{id}(id=${id})}">Tournament</a>
+  <a data-testid="standings-link" th:href="@{/tournaments/{id}/standings(id=${id})}">Standings</a>
+</nav>
+<p th:if="${r.laterRoundPaired}" data-testid="later-rounds-warning">Later pairings are not changed by a correction.</p>
+<p th:if="${error != null}" data-testid="result-error" role="alert" style="color:#b00020" th:text="${error}"></p>
+<table>
+  <tr th:each="b : ${r.boards}">
+    <td th:text="${b.number}">1</td>
+    <td data-testid="board-white-1" th:attr="data-testid='board-white-' + ${b.number}" th:text="${b.white}"></td>
+    <td data-testid="board-black-1" th:attr="data-testid='board-black-' + ${b.number}" th:text="${b.black}"></td>
+    <td><span th:attr="data-testid='result-' + ${b.number}" th:text="${b.outcome.isPresent()} ? ${display.of(b.outcome.get())} : ''"></span></td>
+    <td>
+      <form method="post" th:attr="data-board=${b.number}" th:action="@{/tournaments/{id}/rounds/{r}/boards/{b}/result(id=${id},r=${r.number},b=${b.number})}">
+        <input name="result" autocomplete="off" th:attr="data-testid='result-input-' + ${b.number}">
+      </form>
+    </td>
+  </tr>
+</table>
+<script>
+  const focus = new URLSearchParams(location.search).get('focus');
+  if (focus) {
+    const next = document.querySelector('[data-testid="result-input-' + focus + '"]');
+    if (next) next.focus();
+  }
+  // Save in place so the arbiter can keep typing: Enter saves, then focus moves to the next board.
+  document.querySelectorAll('form[data-board]').forEach(form => {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const board = Number(form.dataset.board);
+      const response = await fetch(form.action, {method: 'POST', body: new URLSearchParams(new FormData(form))});
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      let error = document.querySelector('[data-testid="result-error"]');
+      if (response.ok) {
+        if (error) error.remove();
+        document.querySelector('[data-testid="result-' + board + '"]').textContent =
+          page.querySelector('[data-testid="result-' + board + '"]').textContent;
+        form.querySelector('input').value = '';
+        const next = document.querySelector('[data-testid="result-input-' + (board + 1) + '"]');
+        if (next) next.focus();
+      } else {
+        const message = page.querySelector('[data-testid="result-error"]');
+        if (!error) {
+          error = document.createElement('p');
+          error.dataset.testid = 'result-error';
+          error.setAttribute('role', 'alert');
+          error.style.color = '#b00020';
+          document.querySelector('table').before(error);
+        }
+        error.textContent = message ? message.textContent : 'The result was not saved.';
+      }
+    });
+  });
+</script>
+</main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<main>
+<h1>Log</h1>
+<a th:href="@{/tournaments/{id}(id=${id})}">Tournament</a>
+<table>
+  <tr th:each="e : ${entries}" data-testid="log-entry">
+    <td data-testid="log-time" th:text="${e[0]}"></td>
+    <td data-testid="log-round" th:text="${e[1]}"></td>
+    <td data-testid="log-board" th:text="${e[2]}"></td>
+    <td data-testid="log-old" th:text="${e[3]}"></td>
+    <td data-testid="log-new" th:text="${e[4]}"></td>
+  </tr>
+</table>
+</main>
+</body>
+</html>
