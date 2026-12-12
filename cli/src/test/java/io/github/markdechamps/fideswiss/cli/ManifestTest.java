@@ -58,7 +58,7 @@ class ManifestTest {
         @Test
         @Tag("AC-2")
         @DisplayName("AC-2: containsOnlyTheHeaderLine")
-        void containsOnlyTheHeaderLine() {
+        void AC2_containsOnlyTheHeaderLine() {
             assertThat(new Manifest().text()).isEqualTo(HEADER + "\n");
         }
     }
@@ -69,7 +69,7 @@ class ManifestTest {
         @Test
         @Tag("AC-3")
         @DisplayName("AC-3: writesIndexSeedAndTheSkippedRound")
-        void writesIndexSeedAndTheSkippedRound() {
+        void AC3_writesIndexSeedAndTheSkippedRound() {
             var manifest = new Manifest();
             var seed = TournamentSeed.of(7);
             manifest.add(
@@ -90,9 +90,9 @@ class ManifestTest {
 
         @Tag("AC-4")
         @DisplayName("AC-4: acceleration column")
-        @ParameterizedTest
+        @ParameterizedTest(name = "AC-4: acceleration column {1}")
         @MethodSource("io.github.markdechamps.fideswiss.cli.ManifestTest#accelerations")
-        void writesItsNameInTheAccelerationColumn(Acceleration acceleration, String name) {
+        void AC4_writesItsNameInTheAccelerationColumn(Acceleration acceleration, String name) {
             var manifest = new Manifest();
             manifest.add(0, skipped(acceleration));
 
@@ -106,7 +106,7 @@ class ManifestTest {
         @Test
         @Tag("AC-5")
         @DisplayName("AC-5: headerAndEveryRowHaveEighteenFields")
-        void headerAndEveryRowHaveEighteenFields() {
+        void AC5_headerAndEveryRowHaveEighteenFields() {
             var manifest = new Manifest();
             manifest.add(0, completed());
             manifest.add(1, skipped(Acceleration.baku()));
@@ -127,7 +127,7 @@ class ManifestTest {
         @Test
         @Tag("AC-1")
         @DisplayName("AC-1: ManifestTest lives in the cli test package")
-        void manifestTestLivesInTheCliPackage() {
+        void AC1_manifestTestLivesInTheCliPackage() {
             assertThat(ManifestTest.class.getPackageName()).isEqualTo("io.github.markdechamps.fideswiss.cli");
             assertThat(new Manifest().text()).isNotEmpty();
         }
@@ -135,7 +135,7 @@ class ManifestTest {
         @Test
         @Tag("AC-6")
         @DisplayName("AC-6: no src/main file changed against main")
-        void noProductionFileChanged() throws Exception {
+        void AC6_noProductionFileChanged() throws Exception {
             var process = new ProcessBuilder("git", "diff", "--name-only", "main")
                     .redirectErrorStream(true)
                     .start();
@@ -147,7 +147,7 @@ class ManifestTest {
         @Test
         @Tag("AC-7")
         @DisplayName("AC-7: the build configures the Spotless check")
-        void buildConfiguresSpotless() throws Exception {
+        void AC7_buildConfiguresSpotless() throws Exception {
             var dir = java.nio.file.Path.of("").toAbsolutePath();
             while (dir != null && !java.nio.file.Files.exists(dir.resolve("mvnw"))) {
                 dir = dir.getParent();
