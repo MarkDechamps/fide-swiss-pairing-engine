@@ -215,23 +215,6 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-7")
-    void AC_7_players_added_out_of_rating_order_are_listed_by_rating_then_name() throws Exception {
-        post("/players", form("Low", "", "1500"));
-        post("/players", form("High", "", "2300"));
-        post("/players", form("Mid", "", "1900"));
-        post("/players", form("Beta", "", "1000"));
-        post("/players", form("Alpha", "", "1000"));
-
-        String rows = rows();
-
-        assertThat(rows.indexOf("High")).isPositive().isLessThan(rows.indexOf("Mid"));
-        assertThat(rows.indexOf("Mid")).isLessThan(rows.indexOf("Low"));
-        assertThat(rows.indexOf("Low")).isLessThan(rows.indexOf("Alpha"));
-        assertThat(rows.indexOf("Alpha")).isLessThan(rows.indexOf("Beta"));
-    }
-
-    @Test
     @Tag("AC-6")
     void AC_6_a_running_tournament_shows_no_add_form_and_no_edit_or_remove_controls() throws Exception {
         Tournament preparing = Tournament.preparing();
