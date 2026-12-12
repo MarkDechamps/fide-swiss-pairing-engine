@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.PlaywrightException;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Tag;
@@ -12,6 +13,14 @@ import org.junit.jupiter.api.Test;
 
 class PlayersIT {
     private static void add(Page page, String name, String rating) {
+        try {
+            doAdd(page, name, rating);
+        } catch (PlaywrightException e) {
+            throw new AssertionError("Players page does not offer the add form or list: " + e.getMessage(), e);
+        }
+    }
+
+    private static void doAdd(Page page, String name, String rating) {
         page.fill("[data-testid=\"add-player-form\"] [name=\"name\"]", name);
         page.fill("[data-testid=\"add-player-form\"] [name=\"rating\"]", rating);
         page.press("[data-testid=\"add-player-form\"] [name=\"rating\"]", "Enter");
@@ -46,6 +55,7 @@ class PlayersIT {
         try (Playwright playwright = Playwright.create();
                 Browser browser = playwright.chromium().launch()) {
             Page page = browser.newPage();
+            page.setDefaultTimeout(3000);
             page.navigate("http://localhost:" + port + "/players");
 
             add(page, low, "1500");
@@ -72,6 +82,7 @@ class PlayersIT {
         try (Playwright playwright = Playwright.create();
                 Browser browser = playwright.chromium().launch()) {
             Page page = browser.newPage();
+            page.setDefaultTimeout(3000);
             page.navigate("http://localhost:" + port + "/players");
 
             add(page, name, "1234");
