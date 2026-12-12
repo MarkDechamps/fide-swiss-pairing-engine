@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.LocalDate;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
@@ -13,6 +14,7 @@ class TournamentDatesTest {
 
     @Test
     @Tag("AC-3")
+    @DisplayName("AC-3: allowsEndEqualToStart")
     void allowsEndEqualToStart() {
         TournamentDates dates = new TournamentDates(DAY, DAY);
         assertThat(dates.start()).isEqualTo(DAY);
@@ -21,6 +23,7 @@ class TournamentDatesTest {
 
     @Test
     @Tag("AC-3")
+    @DisplayName("AC-3: allowsEndAfterStartAndKeepsBothDates")
     void allowsEndAfterStartAndKeepsBothDates() {
         LocalDate end = DAY.plusDays(2);
         TournamentDates dates = new TournamentDates(DAY, end);
@@ -30,6 +33,7 @@ class TournamentDatesTest {
 
     @Test
     @Tag("AC-3")
+    @DisplayName("AC-3: rejectsEndBeforeStart")
     void rejectsEndBeforeStart() {
         assertThatThrownBy(() -> new TournamentDates(DAY, DAY.minusDays(1)))
                 .isInstanceOf(IllegalArgumentException.class);
