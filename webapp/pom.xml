@@ -87,6 +87,7 @@
                         <configuration>
                             <arguments>
                                 <argument>--server.port=${webapp.port}</argument>
+                                <argument>--spring.profiles.active=standin-catalogue</argument>
                             </arguments>
                         </configuration>
                     </execution>
