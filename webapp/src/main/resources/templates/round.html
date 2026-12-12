@@ -15,7 +15,7 @@
     <td th:text="${b.number}">1</td>
     <td data-testid="board-white-1" th:attr="data-testid='board-white-' + ${b.number}" th:text="${b.white}"></td>
     <td data-testid="board-black-1" th:attr="data-testid='board-black-' + ${b.number}" th:text="${b.black}"></td>
-    <td><span th:attr="data-testid='result-' + ${b.number}" th:text="${b.outcome.isPresent()} ? ${display.of(b.outcome.get())} : ''"></span></td>
+    <td><span th:attr="data-testid='result-' + ${b.number}" th:text="${b.result}"></span></td>
     <td>
       <form method="post" th:attr="data-board=${b.number}" th:action="@{/tournaments/{id}/rounds/{r}/boards/{b}/result(id=${id},r=${r.number},b=${b.number})}">
         <input name="result" autocomplete="off" th:attr="data-testid='result-input-' + ${b.number}">

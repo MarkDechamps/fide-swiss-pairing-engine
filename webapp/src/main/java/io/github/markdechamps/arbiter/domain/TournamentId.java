@@ -1,3 +1,5 @@
 package io.github.markdechamps.arbiter.domain;
 
-public record TournamentId(String value) {}
+import java.util.UUID;
+
+public record TournamentId(UUID value) {}

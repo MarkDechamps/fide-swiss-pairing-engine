@@ -2,30 +2,58 @@ package io.github.markdechamps.arbiter.application;
 
 import io.github.markdechamps.arbiter.domain.CorrectionLogEntry;
 import io.github.markdechamps.arbiter.domain.PendingRound;
+import io.github.markdechamps.arbiter.domain.Tournament;
 import io.github.markdechamps.arbiter.domain.TournamentId;
-import io.github.markdechamps.fideswiss.tournament.Tournament;
 import java.util.List;
 import java.util.Optional;
 
-/** Stores the library tournament, with its recorded rounds, the round being entered, its name and its log. */
+/**
+ * Stores the listed tournaments, and the library tournaments run by the arbiter, with their recorded rounds, the round
+ * being entered, their name and their correction log.
+ */
 public interface TournamentRepository {
-    TournamentId add(Tournament tournament);
+    void save(Tournament tournament);
 
-    Optional<Tournament> find(TournamentId id);
+    List<Tournament> findAllNewestFirst();
 
-    void replace(TournamentId id, Tournament tournament);
+    // Library tournaments run by the arbiter; a store that only lists tournaments need not support them.
+    default TournamentId add(io.github.markdechamps.fideswiss.tournament.Tournament tournament) {
+        throw new UnsupportedOperationException();
+    }
 
-    String name(TournamentId id);
+    default Optional<io.github.markdechamps.fideswiss.tournament.Tournament> find(TournamentId id) {
+        throw new UnsupportedOperationException();
+    }
 
-    void rename(TournamentId id, String name);
+    default void replace(TournamentId id, io.github.markdechamps.fideswiss.tournament.Tournament tournament) {
+        throw new UnsupportedOperationException();
+    }
 
-    Optional<PendingRound> pending(TournamentId id);
+    default String name(TournamentId id) {
+        throw new UnsupportedOperationException();
+    }
 
-    void setPending(TournamentId id, PendingRound pending);
+    default void rename(TournamentId id, String name) {
+        throw new UnsupportedOperationException();
+    }
 
-    void clearPending(TournamentId id);
+    default Optional<PendingRound> pending(TournamentId id) {
+        throw new UnsupportedOperationException();
+    }
 
-    List<CorrectionLogEntry> log(TournamentId id);
+    default void setPending(TournamentId id, PendingRound pending) {
+        throw new UnsupportedOperationException();
+    }
 
-    void appendLog(TournamentId id, CorrectionLogEntry entry);
+    default void clearPending(TournamentId id) {
+        throw new UnsupportedOperationException();
+    }
+
+    default List<CorrectionLogEntry> log(TournamentId id) {
+        throw new UnsupportedOperationException();
+    }
+
+    default void appendLog(TournamentId id, CorrectionLogEntry entry) {
+        throw new UnsupportedOperationException();
+    }
 }

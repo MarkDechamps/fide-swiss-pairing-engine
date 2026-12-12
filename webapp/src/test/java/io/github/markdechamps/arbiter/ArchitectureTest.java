@@ -61,15 +61,15 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("skeleton-4")
-    void skeleton_4_the_app_has_classes_to_check() {
+    @Tag("SKELETON-4")
+    void SKELETON_4_the_app_has_classes_to_check() {
         assertWiredAsDesigned();
         assertThat(APP.size()).isGreaterThan(5);
     }
 
     @Test
-    @Tag("skeleton-4")
-    void skeleton_4_domain_depends_on_no_spring_application_adapter_or_web_classes() {
+    @Tag("SKELETON-4")
+    void SKELETON_4_domain_depends_on_no_spring_application_adapter_or_web_classes() {
         assertWiredAsDesigned();
         domainIsPure(BASE + ".domain..").check(APP);
         assertThat(APP.stream().filter(c -> c.getPackageName().startsWith(BASE + ".domain")).count())
@@ -83,15 +83,15 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("skeleton-4")
-    void skeleton_4_application_does_not_depend_on_adapters() {
+    @Tag("SKELETON-4")
+    void SKELETON_4_application_does_not_depend_on_adapters() {
         assertWiredAsDesigned();
         APPLICATION_DOES_NOT_USE_ADAPTERS.check(APP);
     }
 
     @Test
-    @Tag("skeleton-4")
-    void skeleton_4_adapters_depend_inward_only() {
+    @Tag("SKELETON-4")
+    void SKELETON_4_adapters_depend_inward_only() {
         assertThat(dependenciesOf(BASE + ".adapter.web.HomeController"))
                 .as("the controller calls the GetAppInfo use case")
                 .contains(BASE + ".application.GetAppInfo");
@@ -104,8 +104,8 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("skeleton-4")
-    void skeleton_4_app_code_uses_only_the_library_public_api() {
+    @Tag("SKELETON-4")
+    void SKELETON_4_app_code_uses_only_the_library_public_api() {
         assertThat(dependenciesOf(BASE + ".application.GetAppInfo"))
                 .as("the use case reads the version through the port")
                 .contains(BASE + ".application.AppInfoPort", BASE + ".application.AppInfo");
@@ -119,8 +119,8 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("skeleton-4")
-    void skeleton_4_source_packages_are_exactly_domain_application_and_the_two_adapters() {
+    @Tag("SKELETON-4")
+    void SKELETON_4_source_packages_are_exactly_domain_application_and_the_two_adapters() {
         assertWiredAsDesigned();
         Set<String> packages = APP.stream()
                 .map(c -> c.getPackageName())
@@ -133,12 +133,28 @@ class ArchitectureTest {
     }
 
     @Test
-    @Tag("skeleton-4")
-    void skeleton_4_rules_fail_when_a_dependency_is_violated() {
+    @Tag("SKELETON-4")
+    void SKELETON_4_rules_fail_when_a_dependency_is_violated() {
         assertWiredAsDesigned();
         JavaClasses violating = new ClassFileImporter().importPackages(BASE + ".fixture");
 
         assertThatThrownBy(() -> domainIsPure(BASE + ".fixture.domain..").check(violating))
                 .isInstanceOf(AssertionError.class);
+    }
+
+    @Test
+    @Tag("AC-7")
+    void AC_7_profiles_are_read_through_an_application_port_not_the_library_or_an_adapter() {
+        assertThat(APP.contain(BASE + ".application.ProfileCatalogue")).isTrue();
+        assertThat(dependenciesOf(BASE + ".application.CreateTournament"))
+                .contains(BASE + ".application.ProfileCatalogue");
+        assertThat(APP.stream()
+                        .filter(c -> c.getPackageName().startsWith(BASE + ".adapter.persistence"))
+                        .flatMap(c -> c.getAllRawInterfaces().stream())
+                        .map(i -> i.getName()))
+                .as("an adapter implements the catalogue port")
+                .contains(BASE + ".application.ProfileCatalogue");
+        noClasses().that().resideInAPackage(BASE + ".adapter.web..").should().dependOnClassesThat()
+                .resideInAPackage("io.github.markdechamps.fideswiss..").check(APP);
     }
 }

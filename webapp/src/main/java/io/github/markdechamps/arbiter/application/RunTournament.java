@@ -27,7 +27,9 @@ import java.util.Optional;
 /** The arbiter's use cases: create, register, pair, enter and correct results, standings, TRF, log. */
 public class RunTournament {
 
-    public record BoardView(int number, String white, String black, Optional<Outcome> outcome) {}
+    public record BoardView(int number, String white, String black, String result) {}
+
+    public record LogView(Instant at, int round, int board, String oldResult, String newResult) {}
 
     public record RoundView(int number, List<BoardView> boards, boolean laterRoundPaired) {}
 
@@ -114,13 +116,13 @@ public class RunTournament {
             for (Board b : t.rounds().get(round - 1).boards()) {
                 boards.add(new BoardView(
                         b.number().value(), t.participant(b.white()).name().value(),
-                        t.participant(b.black()).name().value(), Optional.of(b.outcome())));
+                        t.participant(b.black()).name().value(), ResultCode.display(b.outcome())));
             }
         } else if (pending.isPresent() && pending.get().number().value() == round) {
             pending.get().pairing().boards().forEach(b -> boards.add(new BoardView(
                     b.number().value(), t.participant(b.white()).name().value(),
                     t.participant(b.black()).name().value(),
-                    Optional.ofNullable(pending.get().outcomes().get(b.number())))));
+                    show(pending.get().outcomes().get(b.number())))));
         } else {
             throw new NotFoundException("No round " + round);
         }
@@ -165,9 +167,17 @@ public class RunTournament {
         return TrfWriter.write(tournament(id), TrfWriter.Options.named(repository.name(id)));
     }
 
-    public List<CorrectionLogEntry> log(TournamentId id) {
+    public List<LogView> log(TournamentId id) {
         tournament(id);
-        return repository.log(id);
+        return repository.log(id).stream()
+                .map(e -> new LogView(
+                        e.at(), e.round().value(), e.board().value(),
+                        ResultCode.display(e.oldResult()), ResultCode.display(e.newResult())))
+                .toList();
+    }
+
+    private static String show(Outcome outcome) {
+        return outcome == null ? "" : ResultCode.display(outcome);
     }
 
     private void store(TournamentId id, Tournament t, PendingRound p) {
