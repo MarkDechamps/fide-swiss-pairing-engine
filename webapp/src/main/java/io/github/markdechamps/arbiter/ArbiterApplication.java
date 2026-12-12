@@ -12,6 +12,7 @@ import io.github.markdechamps.arbiter.application.GetAppInfo;
 import io.github.markdechamps.arbiter.application.ListTournaments;
 import io.github.markdechamps.arbiter.application.ProfileCatalogue;
 import io.github.markdechamps.arbiter.application.TournamentLog;
+import io.github.markdechamps.arbiter.application.TournamentPort;
 import io.github.markdechamps.arbiter.application.TournamentRepository;
 import java.time.Clock;
 import org.springframework.boot.SpringApplication;
