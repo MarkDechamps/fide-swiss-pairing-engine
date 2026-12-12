@@ -21,6 +21,9 @@ class TournamentCreationIT {
             Page page = browser.newPage();
             page.navigate("http://localhost:" + port + "/");
 
+            assertThat(page.locator("[data-testid=\"new-tournament\"]").count())
+                    .as("New tournament link on the home page")
+                    .isEqualTo(1);
             page.click("[data-testid=\"new-tournament\"]");
             page.fill("[name=\"name\"]", "Playwright Open");
             page.fill("[name=\"startDate\"]", "2026-03-01");

@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 class GetAppInfoTest {
 
     @Test
-    @Tag("AC-3")
-    void AC_3_returns_the_app_name_and_the_version_the_port_supplies() {
+    @Tag("WS-AC-3")
+    void WS_AC_3_returns_the_app_name_and_the_version_the_port_supplies() {
         AppInfoPort fake = () -> new LibraryVersion("9.9.9");
 
         AppInfo info = new GetAppInfo(fake).execute();

@@ -159,8 +159,9 @@ class CreateTournamentTest {
     @Test
     @Tag("AC-4")
     void AC_4_rejected_creation_appends_no_log_entry() {
-        create("", "2026-03-01", "2026-03-03", "double-fake", "5");
+        CreateTournamentResult result = create("", "2026-03-01", "2026-03-03", "double-fake", "5");
 
+        assertThat(result.errors()).containsOnlyKeys("name");
         assertThat(logged).isEmpty();
     }
 
