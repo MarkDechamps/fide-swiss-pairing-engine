@@ -1,42 +1,117 @@
 package io.github.markdechamps.arbiter.domain;
 
+import io.github.markdechamps.arbiter.domain.ArbiterAction.PlayerEdited;
+import io.github.markdechamps.arbiter.domain.ArbiterAction.PlayerRegistered;
+import io.github.markdechamps.arbiter.domain.ArbiterAction.PlayerRemoved;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
+/** A Tournament: its Lifecycle and its Tournament Log. The Players are the replay of the log. */
 public class Tournament {
+    private static final Comparator<Player> LISTING_ORDER = Comparator.comparing(
+                    (Player p) -> p.details().rating().isEmpty())
+            .thenComparing(p -> p.details().rating().isEmpty() ? 0 : -Integer.parseInt(p.details().rating()))
+            .thenComparing(p -> p.details().name(), String.CASE_INSENSITIVE_ORDER)
+            .thenComparingInt(Player::id);
+
+    private final Lifecycle lifecycle;
+    private final List<ArbiterAction> log;
+
+    private Tournament(Lifecycle lifecycle, List<ArbiterAction> log) {
+        this.lifecycle = lifecycle;
+        this.log = new ArrayList<>(log);
+    }
+
     public static Tournament preparing() {
-        return new Tournament();
+        return inLifecycle(Lifecycle.PREPARING);
     }
 
     public static Tournament inLifecycle(Lifecycle lifecycle) {
-        return new Tournament();
+        return new Tournament(lifecycle, List.of());
     }
 
     /** A tournament in the given lifecycle whose players are the replay of the log. */
     public static Tournament inLifecycle(Lifecycle lifecycle, List<ArbiterAction> log) {
-        return new Tournament();
+        return new Tournament(lifecycle, log);
     }
 
     public static Tournament replay(List<ArbiterAction> log) {
-        return new Tournament();
+        return inLifecycle(Lifecycle.PREPARING, log);
     }
 
     public Lifecycle lifecycle() {
-        return null;
+        return lifecycle;
     }
 
-    public void register(PlayerDetails details, Instant at) {}
+    public void register(PlayerDetails details, Instant at) {
+        requirePreparing();
+        details.validate();
+        requireFideIdFree(details, -1);
+        log.add(new PlayerRegistered(at, new Player(nextId(), details)));
+    }
 
-    public void edit(int playerId, PlayerDetails details, Instant at) {}
+    public void edit(int playerId, PlayerDetails details, Instant at) {
+        requirePreparing();
+        requirePlayer(playerId);
+        details.validate();
+        requireFideIdFree(details, playerId);
+        log.add(new PlayerEdited(at, new Player(playerId, details)));
+    }
 
-    public void remove(int playerId, Instant at) {}
+    public void remove(int playerId, Instant at) {
+        requirePreparing();
+        log.add(new PlayerRemoved(at, requirePlayer(playerId)));
+    }
 
     /** Ordered by rating descending, then name ascending; unrated last. */
     public List<Player> players() {
-        return List.of();
+        return roster().values().stream().sorted(LISTING_ORDER).toList();
     }
 
     public List<ArbiterAction> log() {
-        return List.of();
+        return List.copyOf(log);
+    }
+
+    private Map<Integer, Player> roster() {
+        Map<Integer, Player> roster = new LinkedHashMap<>();
+        for (ArbiterAction action : log) {
+            switch (action) {
+                case PlayerRegistered a -> roster.put(a.player().id(), a.player());
+                case PlayerEdited a -> roster.put(a.player().id(), a.player());
+                case PlayerRemoved a -> roster.remove(a.player().id());
+            }
+        }
+        return roster;
+    }
+
+    private int nextId() {
+        return (int) log.stream().filter(PlayerRegistered.class::isInstance).count() + 1;
+    }
+
+    private void requirePreparing() {
+        if (lifecycle != Lifecycle.PREPARING) {
+            throw new TournamentNotPreparingException("Players can only change while the Tournament is Preparing");
+        }
+    }
+
+    private Player requirePlayer(int playerId) {
+        return Optional.ofNullable(roster().get(playerId))
+                .orElseThrow(() -> new DomainException("No player with id " + playerId));
+    }
+
+    private void requireFideIdFree(PlayerDetails details, int ownId) {
+        if (details.fideId().isEmpty()) {
+            return;
+        }
+        boolean taken = roster().values().stream()
+                .anyMatch(p -> p.id() != ownId && p.details().fideId().equals(details.fideId()));
+        if (taken) {
+            throw new InvalidPlayerException("fideId", "Another player has this FIDE id");
+        }
     }
 }

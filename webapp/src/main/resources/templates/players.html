@@ -1,0 +1,48 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<main>
+  <h1>Players</h1>
+
+  <form th:if="${preparing}" method="post" action="/players" data-testid="add-player-form">
+    <th:block th:replace="~{player-fields :: fields(${editedId == -1 ? form : blank}, ${editedId == -1 ? errors : noErrors})}"></th:block>
+    <button type="submit">Add player</button>
+  </form>
+
+  <table>
+    <thead>
+    <tr><th>Name</th><th>FIDE id</th><th>Rating</th><th>Title</th><th>Federation</th><th>Birth date</th><th>Sex</th><th>Club</th><th></th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="player : ${players}" data-testid="player-row">
+      <td th:text="${player.details().name()}"></td>
+      <td th:text="${player.details().fideId()}"></td>
+      <td th:text="${player.details().rating()}"></td>
+      <td th:text="${player.details().title()}"></td>
+      <td th:text="${player.details().federation()}"></td>
+      <td th:text="${player.details().birthDate()}"></td>
+      <td th:text="${player.details().sex()}"></td>
+      <td th:text="${player.details().club()}"></td>
+      <td th:if="${preparing}">
+        <details th:open="${editedId == player.id()}">
+          <summary data-testid="edit-player">Edit</summary>
+          <form method="post" th:action="@{/players/{id}/edit(id=${player.id()})}">
+            <th:block th:replace="~{player-fields :: fields(${editedId == player.id() ? form : player.details()}, ${editedId == player.id() ? errors : noErrors})}"></th:block>
+            <button type="submit">Save</button>
+          </form>
+        </details>
+        <form method="post" th:action="@{/players/{id}/remove(id=${player.id()})}">
+          <button type="submit" data-testid="remove-player">Remove</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</main>
+
+<script th:if="${preparing and editedId == -1 and #maps.isEmpty(errors)}">
+  document.querySelector('[data-testid="add-player-form"] [name="name"]').focus();
+</script>
+</body>
+</html>

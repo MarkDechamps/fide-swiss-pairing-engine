@@ -1,0 +1,27 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="fields(values, errors)">
+  <label>Name <input type="text" name="name" th:value="${values.name()}"></label>
+  <span th:if="${errors.containsKey('name')}" th:text="${errors.get('name')}" data-testid="error-name"></span>
+  <label>FIDE id <input type="text" name="fideId" th:value="${values.fideId()}"></label>
+  <span th:if="${errors.containsKey('fideId')}" th:text="${errors.get('fideId')}" data-testid="error-fideId"></span>
+  <label>Rating <input type="text" name="rating" th:value="${values.rating()}"></label>
+  <span th:if="${errors.containsKey('rating')}" th:text="${errors.get('rating')}" data-testid="error-rating"></span>
+  <label>Title
+    <select name="title">
+      <option th:each="t : ${T(java.util.List).of('', 'GM', 'IM', 'FM', 'CM', 'WGM', 'WIM', 'WFM', 'WCM')}"
+              th:value="${t}" th:text="${t}" th:selected="${t == values.title()}"></option>
+    </select>
+  </label>
+  <label>Federation <input type="text" name="federation" th:value="${values.federation()}"></label>
+  <label>Birth date <input type="date" name="birthDate" th:value="${values.birthDate()}"></label>
+  <label>Sex
+    <select name="sex">
+      <option th:each="s : ${T(java.util.List).of('', 'M', 'F')}" th:value="${s}" th:text="${s}" th:selected="${s == values.sex()}"></option>
+    </select>
+  </label>
+  <label>Club <input type="text" name="club" th:value="${values.club()}"></label>
+</th:block>
+</body>
+</html>

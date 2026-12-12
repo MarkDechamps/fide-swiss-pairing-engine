@@ -5,11 +5,15 @@ import io.github.markdechamps.arbiter.domain.Tournament;
 
 /** Holds the one current Tournament, a Preparing one at start-up. */
 public class InMemoryTournamentAdapter implements TournamentPort {
+    private volatile Tournament current = Tournament.preparing();
+
     @Override
     public Tournament current() {
-        return Tournament.preparing();
+        return current;
     }
 
     @Override
-    public void save(Tournament tournament) {}
+    public void save(Tournament tournament) {
+        current = tournament;
+    }
 }
