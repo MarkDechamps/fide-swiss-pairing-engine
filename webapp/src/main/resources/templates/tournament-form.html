@@ -1,0 +1,34 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<form th:fragment="form" method="post" action="/tournaments">
+  <p>
+    <label>Name <input type="text" name="name" th:value="${values['name']}"></label>
+    <span data-testid="error-name" th:if="${errors['name']}" th:text="${errors['name']}"></span>
+  </p>
+  <p>
+    <label>Start date <input type="date" name="startDate" th:value="${values['startDate']}"></label>
+    <span data-testid="error-startDate" th:if="${errors['startDate']}" th:text="${errors['startDate']}"></span>
+  </p>
+  <p>
+    <label>End date <input type="date" name="endDate" th:value="${values['endDate']}"></label>
+    <span data-testid="error-endDate" th:if="${errors['endDate']}" th:text="${errors['endDate']}"></span>
+  </p>
+  <p>
+    <label>Profile
+      <select name="profile">
+        <option th:each="p : ${profiles}" th:value="${p.id().value()}"
+                th:selected="${p.id().value() == values['profile']}"
+                th:text="${p.system() + ' ' + p.edition()}">Profile</option>
+      </select>
+    </label>
+    <span data-testid="error-profile" th:if="${errors['profile']}" th:text="${errors['profile']}"></span>
+  </p>
+  <p>
+    <label>Rounds <input type="text" name="rounds" inputmode="numeric" th:value="${values['rounds']}"></label>
+    <span data-testid="error-rounds" th:if="${errors['rounds']}" th:text="${errors['rounds']}"></span>
+  </p>
+  <button type="submit">Create tournament</button>
+</form>
+</body>
+</html>

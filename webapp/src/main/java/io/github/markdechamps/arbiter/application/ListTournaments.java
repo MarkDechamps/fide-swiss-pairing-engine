@@ -4,9 +4,13 @@ import io.github.markdechamps.arbiter.domain.Tournament;
 import java.util.List;
 
 public class ListTournaments {
-    public ListTournaments(TournamentRepository repository) {}
+    private final TournamentRepository repository;
+
+    public ListTournaments(TournamentRepository repository) {
+        this.repository = repository;
+    }
 
     public List<Tournament> execute() {
-        return List.of();
+        return repository.findAllNewestFirst();
     }
 }

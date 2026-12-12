@@ -9,6 +9,19 @@
     </sl:card-header>
     <sl:card-content>Library version <span th:text="${libraryVersion}">0.0.0</span></sl:card-content>
   </sl:card>
+  <p><a data-testid="new-tournament" href="/tournaments/new">New tournament</a></p>
+  <div th:fragment="list" data-testid="tournament-list">
+    <p th:if="${tournaments.isEmpty()}">No tournaments yet.</p>
+    <ul th:unless="${tournaments.isEmpty()}">
+      <li th:each="t : ${tournaments}">
+        <strong data-testid="tournament-name" th:text="${t.name}">Name</strong>
+        <span data-testid="tournament-dates" th:text="${t.dates}">dates</span>
+        <span data-testid="tournament-profile" th:text="${t.profile}">profile</span>
+        <span data-testid="tournament-rounds" th:text="${t.rounds}">5</span>
+        <span data-testid="tournament-state" th:text="${t.state}">Preparing</span>
+      </li>
+    </ul>
+  </div>
 </main>
 </body>
 </html>

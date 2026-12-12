@@ -2,7 +2,13 @@ package io.github.markdechamps.arbiter;
 
 import io.github.markdechamps.arbiter.adapter.persistence.InMemoryAppInfoAdapter;
 import io.github.markdechamps.arbiter.application.AppInfoPort;
+import io.github.markdechamps.arbiter.application.CreateTournament;
 import io.github.markdechamps.arbiter.application.GetAppInfo;
+import io.github.markdechamps.arbiter.application.ListTournaments;
+import io.github.markdechamps.arbiter.application.ProfileCatalogue;
+import io.github.markdechamps.arbiter.application.TournamentLog;
+import io.github.markdechamps.arbiter.application.TournamentRepository;
+import java.time.Clock;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -21,5 +27,21 @@ public class ArbiterApplication {
     @Bean
     GetAppInfo getAppInfo(AppInfoPort port) {
         return new GetAppInfo(port);
+    }
+
+    @Bean
+    Clock clock() {
+        return Clock.systemUTC();
+    }
+
+    @Bean
+    CreateTournament createTournament(
+            ProfileCatalogue catalogue, TournamentRepository repository, TournamentLog log, Clock clock) {
+        return new CreateTournament(catalogue, repository, log, clock);
+    }
+
+    @Bean
+    ListTournaments listTournaments(TournamentRepository repository) {
+        return new ListTournaments(repository);
     }
 }
