@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** A Tournament: its Lifecycle and its Tournament Log. The Players are the replay of the log. */
+/** Thread-safe: the in-memory adapter shares one instance, so state-changing and reading methods are synchronized. A Tournament: its Lifecycle and its Tournament Log. The Players are the replay of the log. */
 public class Tournament {
     private static final Comparator<Player> LISTING_ORDER = Comparator.comparing(
                     (Player p) -> p.details().rating().isEmpty())
@@ -48,14 +48,14 @@ public class Tournament {
         return lifecycle;
     }
 
-    public void register(PlayerDetails details, Instant at) {
+    public synchronized void register(PlayerDetails details, Instant at) {
         requirePreparing();
         details.validate();
         requireFideIdFree(details, -1);
         log.add(new PlayerRegistered(at, new Player(nextId(), details)));
     }
 
-    public void edit(int playerId, PlayerDetails details, Instant at) {
+    public synchronized void edit(int playerId, PlayerDetails details, Instant at) {
         requirePreparing();
         requirePlayer(playerId);
         details.validate();
@@ -63,17 +63,17 @@ public class Tournament {
         log.add(new PlayerEdited(at, new Player(playerId, details)));
     }
 
-    public void remove(int playerId, Instant at) {
+    public synchronized void remove(int playerId, Instant at) {
         requirePreparing();
         log.add(new PlayerRemoved(at, requirePlayer(playerId)));
     }
 
     /** Ordered by rating descending, then name ascending; unrated last. */
-    public List<Player> players() {
+    public synchronized List<Player> players() {
         return roster().values().stream().sorted(LISTING_ORDER).toList();
     }
 
-    public List<ArbiterAction> log() {
+    public synchronized List<ArbiterAction> log() {
         return List.copyOf(log);
     }
 
