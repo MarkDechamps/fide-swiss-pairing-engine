@@ -4,12 +4,18 @@ import io.github.markdechamps.arbiter.adapter.persistence.InMemoryAppInfoAdapter
 import io.github.markdechamps.arbiter.adapter.persistence.InMemoryTournamentAdapter;
 import io.github.markdechamps.arbiter.application.AppInfoPort;
 import io.github.markdechamps.arbiter.application.ClockPort;
+import io.github.markdechamps.arbiter.application.CreateTournament;
 import io.github.markdechamps.arbiter.application.EditPlayer;
 import io.github.markdechamps.arbiter.application.RegisterPlayer;
 import io.github.markdechamps.arbiter.application.RemovePlayer;
 import io.github.markdechamps.arbiter.application.TournamentPort;
 import java.time.Instant;
 import io.github.markdechamps.arbiter.application.GetAppInfo;
+import io.github.markdechamps.arbiter.application.ListTournaments;
+import io.github.markdechamps.arbiter.application.ProfileCatalogue;
+import io.github.markdechamps.arbiter.application.TournamentLog;
+import io.github.markdechamps.arbiter.application.TournamentRepository;
+import java.time.Clock;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -53,5 +59,21 @@ public class ArbiterApplication {
     @Bean
     RemovePlayer removePlayer(TournamentPort tournaments, ClockPort clock) {
         return new RemovePlayer(tournaments, clock);
+    }
+
+    @Bean
+    Clock clock() {
+        return Clock.systemUTC();
+    }
+
+    @Bean
+    CreateTournament createTournament(
+            ProfileCatalogue catalogue, TournamentRepository repository, TournamentLog log, Clock clock) {
+        return new CreateTournament(catalogue, repository, log, clock);
+    }
+
+    @Bean
+    ListTournaments listTournaments(TournamentRepository repository) {
+        return new ListTournaments(repository);
     }
 }

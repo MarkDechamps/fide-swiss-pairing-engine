@@ -19,12 +19,44 @@ public class Tournament {
             .thenComparing(p -> p.details().name(), String.CASE_INSENSITIVE_ORDER)
             .thenComparingInt(Player::id);
 
+    private final TournamentId id;
+    private final TournamentName name;
+    private final TournamentDates dates;
+    private final ProfileId profileId;
+    private final Rounds rounds;
     private final Lifecycle lifecycle;
     private final List<ArbiterAction> log;
 
-    private Tournament(Lifecycle lifecycle, List<ArbiterAction> log) {
+    /** A newly created Tournament with no Players. */
+    public Tournament(
+            TournamentId id,
+            TournamentName name,
+            TournamentDates dates,
+            ProfileId profileId,
+            Rounds rounds,
+            Lifecycle lifecycle) {
+        this(id, name, dates, profileId, rounds, lifecycle, List.of());
+    }
+
+    private Tournament(
+            TournamentId id,
+            TournamentName name,
+            TournamentDates dates,
+            ProfileId profileId,
+            Rounds rounds,
+            Lifecycle lifecycle,
+            List<ArbiterAction> log) {
+        this.id = id;
+        this.name = name;
+        this.dates = dates;
+        this.profileId = profileId;
+        this.rounds = rounds;
         this.lifecycle = lifecycle;
         this.log = new ArrayList<>(log);
+    }
+
+    private Tournament(Lifecycle lifecycle, List<ArbiterAction> log) {
+        this(null, null, null, null, null, lifecycle, log);
     }
 
     public static Tournament preparing() {
@@ -42,6 +74,26 @@ public class Tournament {
 
     public static Tournament replay(List<ArbiterAction> log) {
         return inLifecycle(Lifecycle.PREPARING, log);
+    }
+
+    public TournamentId id() {
+        return id;
+    }
+
+    public TournamentName name() {
+        return name;
+    }
+
+    public TournamentDates dates() {
+        return dates;
+    }
+
+    public ProfileId profileId() {
+        return profileId;
+    }
+
+    public Rounds rounds() {
+        return rounds;
     }
 
     public Lifecycle lifecycle() {

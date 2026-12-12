@@ -48,6 +48,16 @@
             <scope>test</scope>
         </dependency>
         <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.htmlunit</groupId>
+            <artifactId>htmlunit</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>com.tngtech.archunit</groupId>
             <artifactId>archunit-junit5</artifactId>
             <version>${archunit.version}</version>
@@ -77,6 +87,7 @@
                         <configuration>
                             <arguments>
                                 <argument>--server.port=${webapp.port}</argument>
+                                <argument>--spring.profiles.active=standin-catalogue</argument>
                             </arguments>
                         </configuration>
                     </execution>

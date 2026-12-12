@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class HomeController {
     private final GetAppInfo getAppInfo;
+    private final TournamentRows rows;
 
-    public HomeController(GetAppInfo getAppInfo) {
+    public HomeController(GetAppInfo getAppInfo, TournamentRows rows) {
         this.getAppInfo = getAppInfo;
+        this.rows = rows;
     }
 
     @GetMapping("/")
@@ -19,6 +21,7 @@ public class HomeController {
         AppInfo info = getAppInfo.execute();
         model.addAttribute("appName", info.name().value());
         model.addAttribute("libraryVersion", info.libraryVersion().value());
+        model.addAttribute("tournaments", rows.all());
         return "home";
     }
 }
