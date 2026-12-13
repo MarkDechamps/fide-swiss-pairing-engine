@@ -20,7 +20,7 @@ class ValueObjectTestSuiteTest {
         Path root = Path.of("..").toAbsolutePath().normalize();
         Assumptions.assumeTrue(Files.isDirectory(root.resolve(".git")) || Files.exists(root.resolve(".git")));
         Process p = new ProcessBuilder("git", "diff", "--stat", "main", "--", "webapp/src/main")
-                .directory(root.toFile()).redirectErrorStream(true).start();
+                .directory(root.toFile()).redirectError(ProcessBuilder.Redirect.DISCARD).start();
         String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         Assumptions.assumeTrue(p.waitFor() == 0, "git diff against main not available");
         assertThat(out.strip()).isEmpty();
