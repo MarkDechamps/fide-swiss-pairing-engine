@@ -13,7 +13,7 @@ class TournamentNotPreparingTest {
     private static final Instant AT = Instant.parse("2026-01-01T10:00:00Z");
 
     @ParameterizedTest
-    @Tag("AC-7")
+    @Tag("AC-11")
     @EnumSource(
             value = Lifecycle.class,
             names = {"RUNNING", "FINISHED"})
