@@ -51,8 +51,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-7")
-    void AC_7_a_duplicate_fide_id_is_refused_on_add_with_the_message_on_fideId() {
+    @Tag("AC-3")
+    void AC_3_a_duplicate_fide_id_is_refused_on_add_with_the_message_on_fideId() {
         register.execute(details("A", "111", ""));
 
         assertThatThrownBy(() -> register.execute(details("B", "111", "")))
@@ -62,8 +62,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-7")
-    void AC_7_a_duplicate_fide_id_is_refused_on_edit_but_the_own_id_is_accepted() {
+    @Tag("AC-3")
+    void AC_3_a_duplicate_fide_id_is_refused_on_edit_but_the_own_id_is_accepted() {
         register.execute(details("A", "111", ""));
         register.execute(details("B", "222", ""));
         int b = idOf("B");
@@ -77,8 +77,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-9")
-    void AC_9_players_are_listed_by_rating_descending_then_name_with_unrated_last() {
+    @Tag("AC-4")
+    void AC_4_players_are_listed_by_rating_descending_then_name_with_unrated_last() {
         register.execute(details("Zed", "", "1500"));
         register.execute(details("Nobody", "", ""));
         register.execute(details("Top", "", "2100"));
@@ -91,8 +91,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-11")
-    void AC_11_each_success_appends_exactly_one_entry_with_timestamp_and_player() {
+    @Tag("AC-6")
+    void AC_6_each_success_appends_exactly_one_entry_with_timestamp_and_player() {
         register.execute(details("A", "", ""));
         assertThat(port.current().log()).hasSize(1);
         assertThat(port.current().log().get(0)).isInstanceOf(PlayerRegistered.class);
@@ -111,8 +111,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-11")
-    void AC_11_a_refused_change_appends_nothing() {
+    @Tag("AC-6")
+    void AC_6_a_refused_change_appends_nothing() {
         register.execute(details("A", "111", ""));
         int a = idOf("A");
 

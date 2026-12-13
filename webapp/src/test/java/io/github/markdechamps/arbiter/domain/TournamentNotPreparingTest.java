@@ -13,11 +13,11 @@ class TournamentNotPreparingTest {
     private static final Instant AT = Instant.parse("2026-01-01T10:00:00Z");
 
     @ParameterizedTest
-    @Tag("AC-12")
+    @Tag("AC-7")
     @EnumSource(
             value = Lifecycle.class,
             names = {"RUNNING", "FINISHED"})
-    void AC_12_register_edit_and_remove_throw_and_leave_the_log_unchanged(Lifecycle lifecycle) {
+    void AC_7_register_edit_and_remove_throw_and_leave_the_log_unchanged(Lifecycle lifecycle) {
         Tournament preparing = Tournament.preparing();
         preparing.register(new PlayerDetails("A", "", "", "", "", "", "", ""), AT);
         Tournament t = Tournament.inLifecycle(lifecycle, preparing.log());
