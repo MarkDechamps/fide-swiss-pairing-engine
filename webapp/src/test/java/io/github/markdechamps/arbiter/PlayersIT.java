@@ -93,4 +93,61 @@ class PlayersIT {
                     .isEqualTo("name");
         }
     }
+
+    @Test
+    @Tag("AC-9")
+    void AC_9_after_an_add_by_enter_the_form_is_empty_and_focus_is_on_the_name_field() {
+        String port = System.getProperty("webapp.port");
+        assertThat(port).as("webapp.port set by failsafe").isNotBlank();
+        String name = "Enter" + UUID.randomUUID().toString().substring(0, 6);
+
+        try (Playwright playwright = Playwright.create();
+                Browser browser = playwright.chromium().launch()) {
+            Page page = browser.newPage();
+            page.setDefaultTimeout(3000);
+            page.navigate("http://localhost:" + port + "/players");
+
+            add(page, name, "1234");
+
+            assertThat(page.inputValue("[data-testid=\"add-player-form\"] [name=\"name\"]")).isEmpty();
+            assertThat((Object) page.evaluate("document.activeElement && document.activeElement.name"))
+                    .isEqualTo("name");
+        }
+    }
+
+    @Test
+    @Tag("AC-12")
+    void AC_12_three_players_added_with_the_keyboard_are_listed_by_rating_descending_then_name() {
+        String port = System.getProperty("webapp.port");
+        assertThat(port).as("webapp.port set by failsafe").isNotBlank();
+        String run = UUID.randomUUID().toString().substring(0, 6);
+        String low = "Low" + run;
+        String high = "High" + run;
+        String mid = "Mid" + run;
+
+        try (Playwright playwright = Playwright.create();
+                Browser browser = playwright.chromium().launch()) {
+            Page page = browser.newPage();
+            page.setDefaultTimeout(3000);
+            page.navigate("http://localhost:" + port + "/players");
+
+            for (String[] p : new String[][] {{low, "1500"}, {high, "2300"}, {mid, "1900"}}) {
+                try {
+                    page.focus("[data-testid=\"add-player-form\"] [name=\"name\"]");
+                    page.keyboard().type(p[0]);
+                    page.fill("[data-testid=\"add-player-form\"] [name=\"rating\"]", "");
+                    page.focus("[data-testid=\"add-player-form\"] [name=\"rating\"]");
+                    page.keyboard().type(p[1]);
+                    page.keyboard().press("Enter");
+                    page.waitForSelector("[data-testid=\"player-row\"]:has-text(\"" + p[0] + "\")");
+                } catch (PlaywrightException e) {
+                    throw new AssertionError("Players page does not support keyboard adding: " + e.getMessage(), e);
+                }
+            }
+
+            List<String> rows = rowTexts(page);
+            assertThat(indexOf(rows, high)).isNotNegative().isLessThan(indexOf(rows, mid));
+            assertThat(indexOf(rows, mid)).isLessThan(indexOf(rows, low));
+        }
+    }
 }
