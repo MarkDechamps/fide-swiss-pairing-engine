@@ -23,9 +23,8 @@ public class EditPlayer {
 
     public void execute(int playerId, PlayerDetails details) {
         Tournament tournament = tournaments.current();
-        tournament.edit(playerId, details, clock.now());
+        ArbiterAction action = tournament.edit(playerId, details, clock.now());
         tournaments.save(tournament);
-        ArbiterAction action = tournament.log().getLast();
         log.append(new TournamentLogEntry(tournament.id(), action.at(), "PlayerEdited: %s".formatted(action.player().details().name())));
     }
 }

@@ -22,9 +22,8 @@ public class RemovePlayer {
 
     public void execute(int playerId) {
         Tournament tournament = tournaments.current();
-        tournament.remove(playerId, clock.now());
+        ArbiterAction action = tournament.remove(playerId, clock.now());
         tournaments.save(tournament);
-        ArbiterAction action = tournament.log().getLast();
         log.append(new TournamentLogEntry(tournament.id(), action.at(), "PlayerRemoved: %s".formatted(action.player().details().name())));
     }
 }

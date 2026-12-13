@@ -100,24 +100,30 @@ public class Tournament {
         return lifecycle;
     }
 
-    public synchronized void register(PlayerDetails details, Instant at) {
+    public synchronized ArbiterAction register(PlayerDetails details, Instant at) {
         requirePreparing();
         details.validate();
         requireFideIdFree(details, -1);
-        log.add(new PlayerRegistered(at, new Player(nextId(), details)));
+        var action = new PlayerRegistered(at, new Player(nextId(), details));
+        log.add(action);
+        return action;
     }
 
-    public synchronized void edit(int playerId, PlayerDetails details, Instant at) {
+    public synchronized ArbiterAction edit(int playerId, PlayerDetails details, Instant at) {
         requirePreparing();
         requirePlayer(playerId);
         details.validate();
         requireFideIdFree(details, playerId);
-        log.add(new PlayerEdited(at, new Player(playerId, details)));
+        var action = new PlayerEdited(at, new Player(playerId, details));
+        log.add(action);
+        return action;
     }
 
-    public synchronized void remove(int playerId, Instant at) {
+    public synchronized ArbiterAction remove(int playerId, Instant at) {
         requirePreparing();
-        log.add(new PlayerRemoved(at, requirePlayer(playerId)));
+        var action = new PlayerRemoved(at, requirePlayer(playerId));
+        log.add(action);
+        return action;
     }
 
     /** Takes over the Arbiter Actions logged on a stand-in Tournament, when this one has none of its own. */

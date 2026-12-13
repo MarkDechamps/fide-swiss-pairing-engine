@@ -23,9 +23,8 @@ public class RegisterPlayer {
 
     public void execute(PlayerDetails details) {
         Tournament tournament = tournaments.current();
-        tournament.register(details, clock.now());
+        ArbiterAction action = tournament.register(details, clock.now());
         tournaments.save(tournament);
-        ArbiterAction action = tournament.log().getLast();
         log.append(new TournamentLogEntry(tournament.id(), action.at(), "PlayerRegistered: %s".formatted(action.player().details().name())));
     }
 }

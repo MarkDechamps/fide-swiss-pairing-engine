@@ -7,7 +7,6 @@ import io.github.markdechamps.arbiter.application.CreateTournament;
 import io.github.markdechamps.arbiter.application.EditPlayer;
 import io.github.markdechamps.arbiter.application.RegisterPlayer;
 import io.github.markdechamps.arbiter.application.RemovePlayer;
-import java.time.Instant;
 import io.github.markdechamps.arbiter.application.GetAppInfo;
 import io.github.markdechamps.arbiter.application.ListTournaments;
 import io.github.markdechamps.arbiter.application.ProfileCatalogue;
@@ -36,8 +35,8 @@ public class ArbiterApplication {
     }
 
     @Bean
-    ClockPort clockPort() {
-        return Instant::now;
+    ClockPort clockPort(Clock clock) {
+        return clock::instant;
     }
 
     @Bean
