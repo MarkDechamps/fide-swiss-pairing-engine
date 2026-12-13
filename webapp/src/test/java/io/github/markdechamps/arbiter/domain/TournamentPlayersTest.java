@@ -199,8 +199,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_each_accepted_action_appends_one_entry_with_player_data_and_time() {
+    @Tag("AC-5")
+    void AC_5_each_accepted_action_appends_one_entry_with_player_data_and_time() {
         tournament.register(named("A"), T1);
         Player a = playerAt(tournament, 0);
         tournament.edit(a.id(), named("A2"), T2);
@@ -213,8 +213,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_a_refused_action_appends_nothing() {
+    @Tag("AC-5")
+    void AC_5_a_refused_action_appends_nothing() {
         tournament.register(named("A"), T1);
 
         assertRefused("name", () -> tournament.register(named(""), T2));
@@ -223,8 +223,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_replaying_the_log_gives_the_same_player_list() {
+    @Tag("AC-5")
+    void AC_5_replaying_the_log_gives_the_same_player_list() {
         tournament.register(rated("A", "1500"), T1);
         tournament.register(rated("B", "1600"), T1);
         tournament.register(named("C"), T1);
@@ -239,8 +239,8 @@ class TournamentPlayersTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"RUNNING", "FINISHED"})
-    @Tag("AC-7")
-    void AC_7_register_edit_and_remove_are_refused_when_not_preparing(String lifecycle) {
+    @Tag("AC-6")
+    void AC_6_register_edit_and_remove_are_refused_when_not_preparing(String lifecycle) {
         Tournament t = Tournament.inLifecycle(Lifecycle.valueOf(lifecycle));
         int someId = 1;
 
@@ -252,8 +252,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-7")
-    void AC_7_a_running_tournament_with_a_player_keeps_it_unchanged_when_actions_are_refused() {
+    @Tag("AC-6")
+    void AC_6_a_running_tournament_with_a_player_keeps_it_unchanged_when_actions_are_refused() {
         Tournament preparing = Tournament.preparing();
         preparing.register(named("A"), T1);
         Tournament running = Tournament.replay(preparing.log());

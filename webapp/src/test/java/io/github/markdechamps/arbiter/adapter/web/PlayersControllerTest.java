@@ -188,8 +188,8 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_failed_submit_keeps_the_entered_values() throws Exception {
+    @Tag("AC-4")
+    void AC_4_a_failed_submit_keeps_the_entered_values() throws Exception {
         Map<String, String> bad = fullForm();
         bad.put("rating", "abc");
 
@@ -215,8 +215,8 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-7")
-    void AC_7_a_running_tournament_shows_no_add_form_and_no_edit_or_remove_controls() throws Exception {
+    @Tag("AC-6")
+    void AC_6_a_running_tournament_shows_no_add_form_and_no_edit_or_remove_controls() throws Exception {
         Tournament preparing = Tournament.preparing();
         preparing.register(
                 new io.github.markdechamps.arbiter.domain.PlayerDetails("Kept", "", "", "", "", "", "", ""),

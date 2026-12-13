@@ -42,8 +42,9 @@ class PlayerUseCasesTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_register_appends_one_entry_stamped_with_the_clock_port_time() {
+    @Tag("AC-1")
+    @Tag("AC-5")
+    void AC_5_register_appends_one_entry_stamped_with_the_clock_port_time() {
         register.execute(named("A"));
 
         Player a = playerAt(port.current(), 0);
@@ -51,8 +52,9 @@ class PlayerUseCasesTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_edit_and_remove_each_append_one_entry_stamped_with_the_clock_port_time() {
+    @Tag("AC-2")
+    @Tag("AC-5")
+    void AC_5_edit_and_remove_each_append_one_entry_stamped_with_the_clock_port_time() {
         register.execute(named("A"));
         int id = playerAt(port.current(), 0).id();
 
@@ -67,8 +69,8 @@ class PlayerUseCasesTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_a_refused_action_appends_nothing() {
+    @Tag("AC-5")
+    void AC_5_a_refused_action_appends_nothing() {
         assertThatThrownBy(() -> register.execute(named(""))).isInstanceOf(DomainException.class);
 
         assertThat(port.current().log()).isEmpty();
