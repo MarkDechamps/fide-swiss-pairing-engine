@@ -1,0 +1,55 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main>
+  <h1>Round 1</h1>
+  <p>Tournament: <span data-testid="lifecycle" th:text="${lifecycle}">Preparing</span></p>
+  <p th:if="${roundState}">Round: <span data-testid="round-state" th:text="${roundState}">Proposed</span></p>
+  <p th:if="${error}" data-testid="error" th:text="${error}"></p>
+  <ul th:if="${checkResult}">
+    <li th:each="line : ${checkResult}" data-testid="check-result" th:text="${line}"></li>
+  </ul>
+
+  <form th:if="${canRequest}" method="post" action="/round/pairing">
+    <button type="submit" data-testid="request-pairing">Request pairing</button>
+  </form>
+
+  <table th:if="${!boards.isEmpty()}" data-testid="pairing-table">
+    <thead><tr><th>Board</th><th>White</th><th>Black</th></tr></thead>
+    <tbody>
+    <tr th:each="row : ${boards}" data-testid="board-row">
+      <td data-testid="board" th:text="${row.number}">1</td>
+      <td data-testid="white" th:text="${row.white}">White</td>
+      <td data-testid="black" th:text="${row.black}">Black</td>
+    </tr>
+    </tbody>
+  </table>
+  <p th:if="${bye}">Bye: <span data-testid="bye" th:text="${bye}">Player</span></p>
+
+  <form th:if="${roundState == 'Proposed'}" method="post" action="/round/adjust">
+    <select name="type">
+      <option value="swap-colours">Swap colours</option>
+      <option value="swap-opponents">Swap opponents</option>
+      <option value="change-bye">Move the bye</option>
+    </select>
+    <label>Board <input type="number" name="board" min="1"></label>
+    <label>Boards <input type="number" name="boardA" min="1"> and <input type="number" name="boardB" min="1"></label>
+    <label>New bye (player id) <input type="text" name="bye"></label>
+    <label><input type="checkbox" name="acknowledge" value="true"> Apply even if illegal</label>
+    <label>Reason <input type="text" name="reason"></label>
+    <button type="submit" data-testid="adjust-round">Adjust</button>
+  </form>
+  <form th:if="${roundState == 'Proposed'}" method="post" action="/round/publish">
+    <button type="submit" data-testid="publish-round">Publish round</button>
+  </form>
+  <form th:if="${roundState == 'Proposed' and lifecycle == 'Running'}" method="post" action="/round/repair">
+    <button type="submit" data-testid="repair-round">Pair again</button>
+  </form>
+  <form th:if="${roundState == 'Published'}" method="post" action="/round/unpublish">
+    <button type="submit" data-testid="unpublish-round">Unpublish round</button>
+  </form>
+</main>
+</body>
+</html>

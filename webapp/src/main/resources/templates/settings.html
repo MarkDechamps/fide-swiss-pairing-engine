@@ -1,0 +1,23 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main>
+  <h1>Settings</h1>
+  <p th:if="${error}" data-testid="settings-error" th:text="${error}"></p>
+  <form th:if="${editable}" method="post" action="/settings" data-testid="settings-form">
+    <label>Rules edition
+      <select name="swissRulesEdition">
+        <option th:each="e : ${editions}" th:value="${e}" th:text="${e}" th:selected="${e == edition}"></option>
+      </select>
+    </label>
+    <button type="submit">Save</button>
+  </form>
+  <dl th:unless="${editable}" data-testid="settings-readonly">
+    <dt>Rules edition</dt>
+    <dd th:text="${edition}"></dd>
+  </dl>
+</main>
+</body>
+</html>

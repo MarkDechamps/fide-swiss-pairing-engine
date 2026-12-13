@@ -1,0 +1,17 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<nav th:replace="~{layout :: nav}"></nav>
+<main>
+  <h1>Tournament Log</h1>
+  <ol>
+    <li th:each="entry : ${entries}" data-testid="log-entry" th:attr="data-type=${entry.type()}">
+      <time th:text="${entry.at()}"></time>
+      <span th:text="${entry.type()}"></span>
+      <span th:if="${entry.reason().isPresent()}" th:text="${entry.reason().get()}"></span>
+    </li>
+  </ol>
+</main>
+</body>
+</html>
