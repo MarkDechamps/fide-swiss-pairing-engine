@@ -150,8 +150,8 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_bad_rating_shows_an_error_on_the_rating_field() throws Exception {
+    @Tag("AC-4")
+    void AC_4_a_bad_rating_shows_an_error_on_the_rating_field() throws Exception {
         for (String bad : new String[] {"-1", "12.5", "abc"}) {
             assertThat(post("/players", form("A", "", bad)).body()).contains("data-testid=\"error-rating\"");
         }
@@ -159,15 +159,15 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_non_digit_fide_id_shows_an_error_on_the_fideId_field() throws Exception {
+    @Tag("AC-5")
+    void AC_5_a_non_digit_fide_id_shows_an_error_on_the_fideId_field() throws Exception {
         assertThat(post("/players", form("A", "12A45", "")).body()).contains("data-testid=\"error-fideId\"");
         assertThat(logSize()).isZero();
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_duplicate_fide_id_shows_an_error_on_add_and_on_edit() throws Exception {
+    @Tag("AC-6")
+    void AC_6_a_duplicate_fide_id_shows_an_error_on_add_and_on_edit() throws Exception {
         post("/players", form("A", "111", ""));
         post("/players", form("B", "222", ""));
         assertThat(post("/players", form("C", "111", "")).body()).contains("data-testid=\"error-fideId\"");
@@ -179,8 +179,8 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_rating_zero_and_blank_fide_id_are_accepted() throws Exception {
+    @Tag("AC-4")
+    void AC_4_rating_zero_and_blank_fide_id_are_accepted() throws Exception {
         post("/players", form("Zero", "", "0"));
 
         assertThat(rows()).contains("Zero");
@@ -188,8 +188,8 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_a_failed_submit_keeps_the_entered_values() throws Exception {
+    @Tag("AC-7")
+    void AC_7_a_failed_submit_keeps_the_entered_values() throws Exception {
         Map<String, String> bad = fullForm();
         bad.put("rating", "abc");
 
@@ -200,8 +200,8 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_the_list_is_ordered_by_rating_then_name_with_unrated_last() throws Exception {
+    @Tag("AC-8")
+    void AC_8_the_list_is_ordered_by_rating_then_name_with_unrated_last() throws Exception {
         post("/players", form("Zoe", "", ""));
         post("/players", form("Zed", "", "1800"));
         post("/players", form("Bea", "", "2000"));
@@ -215,8 +215,8 @@ class PlayersControllerTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_a_running_tournament_shows_no_add_form_and_no_edit_or_remove_controls() throws Exception {
+    @Tag("AC-11")
+    void AC_11_a_running_tournament_shows_no_add_form_and_no_edit_or_remove_controls() throws Exception {
         Tournament preparing = Tournament.preparing();
         preparing.register(
                 new io.github.markdechamps.arbiter.domain.PlayerDetails("Kept", "", "", "", "", "", "", ""),

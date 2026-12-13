@@ -73,11 +73,14 @@ class PlayersIT {
     }
 
     @Test
-    @Tag("AC-5")
-    void AC_5_after_a_successful_add_the_form_is_empty_and_focus_is_on_the_name_field() {
+    @Tag("AC-9")
+    void AC_9_after_an_add_the_form_is_empty_with_focus_on_the_name_field_and_enter_in_any_field_submits() {
         String port = System.getProperty("webapp.port");
         assertThat(port).as("webapp.port set by failsafe").isNotBlank();
-        String name = "Focus" + UUID.randomUUID().toString().substring(0, 6);
+        String run = UUID.randomUUID().toString().substring(0, 6);
+        String first = "Focus" + run;
+        String second = "EnterName" + run;
+        String form = "[data-testid=\"add-player-form\"] ";
 
         try (Playwright playwright = Playwright.create();
                 Browser browser = playwright.chromium().launch()) {
@@ -85,31 +88,18 @@ class PlayersIT {
             page.setDefaultTimeout(3000);
             page.navigate("http://localhost:" + port + "/players");
 
-            add(page, name, "1234");
+            add(page, first, "1234");
 
-            assertThat(page.inputValue("[data-testid=\"add-player-form\"] [name=\"name\"]")).isEmpty();
-            assertThat(page.inputValue("[data-testid=\"add-player-form\"] [name=\"rating\"]")).isEmpty();
+            assertThat(page.inputValue(form + "[name=\"name\"]")).isEmpty();
+            assertThat(page.inputValue(form + "[name=\"rating\"]")).isEmpty();
             assertThat((Object) page.evaluate("document.activeElement && document.activeElement.name"))
                     .isEqualTo("name");
-        }
-    }
 
-    @Test
-    @Tag("AC-9")
-    void AC_9_after_an_add_by_enter_the_form_is_empty_and_focus_is_on_the_name_field() {
-        String port = System.getProperty("webapp.port");
-        assertThat(port).as("webapp.port set by failsafe").isNotBlank();
-        String name = "Enter" + UUID.randomUUID().toString().substring(0, 6);
+            page.fill(form + "[name=\"name\"]", second);
+            page.press(form + "[name=\"name\"]", "Enter");
+            page.waitForSelector("[data-testid=\"player-row\"]:has-text(\"" + second + "\")");
 
-        try (Playwright playwright = Playwright.create();
-                Browser browser = playwright.chromium().launch()) {
-            Page page = browser.newPage();
-            page.setDefaultTimeout(3000);
-            page.navigate("http://localhost:" + port + "/players");
-
-            add(page, name, "1234");
-
-            assertThat(page.inputValue("[data-testid=\"add-player-form\"] [name=\"name\"]")).isEmpty();
+            assertThat(page.inputValue(form + "[name=\"name\"]")).isEmpty();
             assertThat((Object) page.evaluate("document.activeElement && document.activeElement.name"))
                     .isEqualTo("name");
         }

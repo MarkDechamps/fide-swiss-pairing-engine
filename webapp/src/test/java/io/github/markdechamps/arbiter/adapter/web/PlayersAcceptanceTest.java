@@ -25,7 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
-/** Acceptance criteria AC-1 to AC-3 and AC-7 of the register-players ticket, through HTTP. */
+/** Acceptance criteria AC-1 to AC-7 and AC-11 of the register-players ticket, through HTTP. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class PlayersAcceptanceTest {
     @LocalServerPort
@@ -158,9 +158,9 @@ class PlayersAcceptanceTest {
     }
 
     @ParameterizedTest
-    @Tag("AC-3")
+    @Tag("AC-4")
     @ValueSource(strings = {"-1", "1.5", "abc", "2147483648"})
-    void AC_3_a_bad_rating_is_refused_with_the_rating_message(String bad) throws Exception {
+    void AC_4_a_bad_rating_is_refused_with_the_rating_message(String bad) throws Exception {
         HttpResponse<String> response = post("/players", with(form("A"), "rating", bad));
 
         assertThat(errorOn(response.body(), "rating")).contains("Rating must be a whole number, 0 or more");
@@ -168,17 +168,17 @@ class PlayersAcceptanceTest {
     }
 
     @ParameterizedTest
-    @Tag("AC-3")
+    @Tag("AC-4")
     @ValueSource(strings = {"0", ""})
-    void AC_3_rating_zero_and_blank_are_accepted(String ok) throws Exception {
+    void AC_4_rating_zero_and_blank_are_accepted(String ok) throws Exception {
         post("/players", with(form("A"), "rating", ok));
 
         assertThat(playerCount()).isEqualTo(1);
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_non_digit_fide_id_is_refused_with_the_fide_id_message() throws Exception {
+    @Tag("AC-5")
+    void AC_5_a_non_digit_fide_id_is_refused_with_the_fide_id_message() throws Exception {
         HttpResponse<String> response = post("/players", with(form("A"), "fideId", "12A4"));
 
         assertThat(errorOn(response.body(), "fideId")).contains("FIDE id must be digits only");
@@ -186,8 +186,8 @@ class PlayersAcceptanceTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_two_players_with_a_blank_fide_id_are_allowed() throws Exception {
+    @Tag("AC-5")
+    void AC_5_two_players_with_a_blank_fide_id_are_allowed() throws Exception {
         post("/players", form("A"));
         post("/players", form("B"));
 
@@ -195,8 +195,8 @@ class PlayersAcceptanceTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_duplicate_fide_id_is_refused_on_add_and_on_edit_but_own_id_is_kept() throws Exception {
+    @Tag("AC-6")
+    void AC_6_a_duplicate_fide_id_is_refused_on_add_and_on_edit_but_own_id_is_kept() throws Exception {
         post("/players", with(form("A"), "fideId", "111"));
         post("/players", with(form("B"), "fideId", "222"));
 
@@ -217,8 +217,8 @@ class PlayersAcceptanceTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_each_refused_field_shows_its_own_message() throws Exception {
+    @Tag("AC-7")
+    void AC_7_each_refused_field_shows_its_own_message() throws Exception {
         assertThat(errorOn(post("/players", with(form("A"), "title", "XX")).body(), "title")).isNotBlank();
         assertThat(errorOn(post("/players", with(form("A"), "federation", "ned")).body(), "federation")).isNotBlank();
         assertThat(errorOn(post("/players", with(form("A"), "birthDate", "17-05-1990")).body(), "birthDate"))
@@ -228,8 +228,8 @@ class PlayersAcceptanceTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_one_submission_with_several_bad_fields_shows_every_error() throws Exception {
+    @Tag("AC-7")
+    void AC_7_one_submission_with_several_bad_fields_shows_every_error() throws Exception {
         Map<String, String> m = form("");
         m.put("fideId", "x");
         m.put("rating", "-1");
@@ -247,8 +247,8 @@ class PlayersAcceptanceTest {
     }
 
     @Test
-    @Tag("AC-7")
-    void AC_7_when_not_preparing_the_screen_has_no_form_or_controls_and_posts_change_nothing() throws Exception {
+    @Tag("AC-11")
+    void AC_11_when_not_preparing_the_screen_has_no_form_or_controls_and_posts_change_nothing() throws Exception {
         Tournament preparing = Tournament.preparing();
         preparing.register(new PlayerDetails("Kept", "", "", "", "", "", "", ""), Instant.parse("2026-01-01T00:00:00Z"));
         tournaments.save(Tournament.inLifecycle(Lifecycle.RUNNING, preparing.log()));

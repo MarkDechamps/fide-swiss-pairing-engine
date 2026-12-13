@@ -98,21 +98,21 @@ class TournamentPlayersTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"-1", "12.5", "abc"})
-    @Tag("AC-3")
-    void AC_3_invalid_rating_is_refused_on_the_rating_field(String rating) {
+    @ValueSource(strings = {"-1", "-5", "12.5", "abc"})
+    @Tag("AC-4")
+    void AC_4_invalid_rating_is_refused_on_the_rating_field(String rating) {
         assertRefused("rating", () -> tournament.register(rated("A", rating), T1));
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_fide_id_with_a_non_digit_is_refused_on_the_fideId_field() {
+    @Tag("AC-5")
+    void AC_5_fide_id_with_a_non_digit_is_refused_on_the_fideId_field() {
         assertRefused("fideId", () -> tournament.register(withFide("A", "12A45"), T1));
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_duplicate_fide_id_is_refused_on_add() {
+    @Tag("AC-6")
+    void AC_6_duplicate_fide_id_is_refused_on_add() {
         tournament.register(withFide("A", "12345"), T1);
 
         assertRefused("fideId", () -> tournament.register(withFide("B", "12345"), T2));
@@ -121,8 +121,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_duplicate_fide_id_is_refused_on_edit() {
+    @Tag("AC-6")
+    void AC_6_duplicate_fide_id_is_refused_on_edit() {
         tournament.register(withFide("A", "111"), T1);
         tournament.register(withFide("B", "222"), T2);
         Player b = playerAt(tournament, 1);
@@ -133,8 +133,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_editing_a_player_and_keeping_its_own_fide_id_is_accepted() {
+    @Tag("AC-6")
+    void AC_6_editing_a_player_and_keeping_its_own_fide_id_is_accepted() {
         tournament.register(withFide("A", "111"), T1);
         int id = playerAt(tournament, 0).id();
 
@@ -144,8 +144,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_rating_zero_blank_rating_and_blank_fide_id_are_accepted() {
+    @Tag("AC-4")
+    void AC_4_rating_zero_blank_rating_and_blank_fide_id_are_accepted() {
         tournament.register(rated("Zero", "0"), T1);
         tournament.register(named("Blank"), T2);
 
@@ -153,8 +153,25 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_the_same_fide_id_in_a_different_tournament_is_accepted() {
+    @Tag("AC-4")
+    void AC_4_rating_2100_is_accepted() {
+        tournament.register(rated("Rated", "2100"), T1);
+
+        assertThat(names()).containsExactly("Rated");
+    }
+
+    @Test
+    @Tag("AC-5")
+    void AC_5_fide_id_1503014_and_a_blank_fide_id_are_accepted() {
+        tournament.register(withFide("Digits", "1503014"), T1);
+        tournament.register(withFide("Blank", ""), T2);
+
+        assertThat(names()).containsExactlyInAnyOrder("Digits", "Blank");
+    }
+
+    @Test
+    @Tag("AC-6")
+    void AC_6_the_same_fide_id_in_a_different_tournament_is_accepted() {
         Tournament other = Tournament.preparing();
         tournament.register(withFide("A", "12345"), T1);
 
@@ -164,8 +181,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_an_invalid_edit_changes_nothing_and_logs_nothing() {
+    @Tag("AC-7")
+    void AC_7_an_invalid_edit_changes_nothing_and_logs_nothing() {
         tournament.register(named("A"), T1);
         Player before = playerAt(tournament, 0);
 
@@ -176,8 +193,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_players_are_ordered_by_rating_descending_then_name_ascending_unrated_last() {
+    @Tag("AC-8")
+    void AC_8_players_are_ordered_by_rating_descending_then_name_ascending_unrated_last() {
         tournament.register(named("Aaron"), T1);
         tournament.register(rated("Zed", "1800"), T1);
         tournament.register(rated("Bea", "2000"), T1);
@@ -189,8 +206,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_name_order_ignores_case() {
+    @Tag("AC-8")
+    void AC_8_name_order_ignores_case() {
         tournament.register(rated("bob", "1500"), T1);
         tournament.register(rated("Alice", "1500"), T1);
         tournament.register(rated("Carl", "1500"), T1);
@@ -199,8 +216,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-5")
-    void AC_5_each_accepted_action_appends_one_entry_with_player_data_and_time() {
+    @Tag("AC-10")
+    void AC_10_each_accepted_action_appends_one_entry_with_player_data_and_time() {
         tournament.register(named("A"), T1);
         Player a = playerAt(tournament, 0);
         tournament.edit(a.id(), named("A2"), T2);
@@ -213,8 +230,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-5")
-    void AC_5_a_refused_action_appends_nothing() {
+    @Tag("AC-10")
+    void AC_10_a_refused_action_appends_nothing() {
         tournament.register(named("A"), T1);
 
         assertRefused("name", () -> tournament.register(named(""), T2));
@@ -223,8 +240,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-5")
-    void AC_5_replaying_the_log_gives_the_same_player_list() {
+    @Tag("AC-10")
+    void AC_10_replaying_the_log_gives_the_same_player_list() {
         tournament.register(rated("A", "1500"), T1);
         tournament.register(rated("B", "1600"), T1);
         tournament.register(named("C"), T1);
@@ -239,8 +256,8 @@ class TournamentPlayersTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"RUNNING", "FINISHED"})
-    @Tag("AC-6")
-    void AC_6_register_edit_and_remove_are_refused_when_not_preparing(String lifecycle) {
+    @Tag("AC-11")
+    void AC_11_register_edit_and_remove_are_refused_when_not_preparing(String lifecycle) {
         Tournament t = Tournament.inLifecycle(Lifecycle.valueOf(lifecycle));
         int someId = 1;
 
@@ -252,8 +269,8 @@ class TournamentPlayersTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_a_running_tournament_with_a_player_keeps_it_unchanged_when_actions_are_refused() {
+    @Tag("AC-11")
+    void AC_11_a_running_tournament_with_a_player_keeps_it_unchanged_when_actions_are_refused() {
         Tournament preparing = Tournament.preparing();
         preparing.register(named("A"), T1);
         Tournament running = Tournament.replay(preparing.log());

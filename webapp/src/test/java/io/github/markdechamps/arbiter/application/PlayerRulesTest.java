@@ -14,7 +14,7 @@ import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-/** AC-7, AC-9 and AC-11 of the register-players ticket, through the use cases. */
+/** AC-6, AC-8 and AC-10 of the register-players ticket, through the use cases. */
 class PlayerRulesTest {
     private static final Instant NOW = Instant.parse("2026-03-04T05:06:07Z");
 
@@ -51,8 +51,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_duplicate_fide_id_is_refused_on_add_with_the_message_on_fideId() {
+    @Tag("AC-6")
+    void AC_6_a_duplicate_fide_id_is_refused_on_add_with_the_message_on_fideId() {
         register.execute(details("A", "111", ""));
 
         assertThatThrownBy(() -> register.execute(details("B", "111", "")))
@@ -62,8 +62,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-3")
-    void AC_3_a_duplicate_fide_id_is_refused_on_edit_but_the_own_id_is_accepted() {
+    @Tag("AC-6")
+    void AC_6_a_duplicate_fide_id_is_refused_on_edit_but_the_own_id_is_accepted() {
         register.execute(details("A", "111", ""));
         register.execute(details("B", "222", ""));
         int b = idOf("B");
@@ -91,8 +91,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_each_success_appends_exactly_one_entry_with_timestamp_and_player() {
+    @Tag("AC-10")
+    void AC_10_each_success_appends_exactly_one_entry_with_timestamp_and_player() {
         register.execute(details("A", "", ""));
         assertThat(port.current().log()).hasSize(1);
         assertThat(port.current().log().get(0)).isInstanceOf(PlayerRegistered.class);
@@ -111,8 +111,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-6")
-    void AC_6_a_refused_change_appends_nothing() {
+    @Tag("AC-10")
+    void AC_10_a_refused_change_appends_nothing() {
         register.execute(details("A", "111", ""));
         int a = idOf("A");
 

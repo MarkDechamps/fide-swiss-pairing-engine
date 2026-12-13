@@ -17,7 +17,7 @@ class TournamentNotPreparingTest {
     @EnumSource(
             value = Lifecycle.class,
             names = {"RUNNING", "FINISHED"})
-    void AC_7_register_edit_and_remove_throw_and_leave_the_log_unchanged(Lifecycle lifecycle) {
+    void AC_11_register_edit_and_remove_throw_and_leave_the_log_unchanged(Lifecycle lifecycle) {
         Tournament preparing = Tournament.preparing();
         preparing.register(new PlayerDetails("A", "", "", "", "", "", "", ""), AT);
         Tournament t = Tournament.inLifecycle(lifecycle, preparing.log());
