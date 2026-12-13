@@ -15,7 +15,7 @@ class TournamentDatesTest {
     @Test
     @Tag("AC-3")
     @DisplayName("AC-3: allowsEndEqualToStart")
-    void allowsEndEqualToStart() {
+    void AC_3_allowsEndEqualToStart() {
         TournamentDates dates = new TournamentDates(DAY, DAY);
         assertThat(dates.start()).isEqualTo(DAY);
         assertThat(dates.end()).isEqualTo(DAY);
@@ -24,7 +24,7 @@ class TournamentDatesTest {
     @Test
     @Tag("AC-3")
     @DisplayName("AC-3: allowsEndAfterStartAndKeepsBothDates")
-    void allowsEndAfterStartAndKeepsBothDates() {
+    void AC_3_allowsEndAfterStartAndKeepsBothDates() {
         LocalDate end = DAY.plusDays(2);
         TournamentDates dates = new TournamentDates(DAY, end);
         assertThat(dates.start()).isEqualTo(DAY);
@@ -34,7 +34,7 @@ class TournamentDatesTest {
     @Test
     @Tag("AC-3")
     @DisplayName("AC-3: rejectsEndBeforeStart")
-    void rejectsEndBeforeStart() {
+    void AC_3_rejectsEndBeforeStart() {
         assertThatThrownBy(() -> new TournamentDates(DAY, DAY.minusDays(1)))
                 .isInstanceOf(IllegalArgumentException.class);
     }

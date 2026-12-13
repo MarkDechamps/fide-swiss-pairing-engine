@@ -12,21 +12,21 @@ class RoundsTest {
     @Test
     @Tag("AC-1")
     @DisplayName("AC-1: keepsTheValueOfOneRound")
-    void keepsTheValueOfOneRound() {
+    void AC_1_keepsTheValueOfOneRound() {
         assertThat(new Rounds(1).value()).isEqualTo(1);
     }
 
     @Test
     @Tag("AC-1")
     @DisplayName("AC-1: rejectsZeroRounds")
-    void rejectsZeroRounds() {
+    void AC_1_rejectsZeroRounds() {
         assertThatThrownBy(() -> new Rounds(0)).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @Tag("AC-1")
     @DisplayName("AC-1: rejectsNegativeRounds")
-    void rejectsNegativeRounds() {
+    void AC_1_rejectsNegativeRounds() {
         assertThatThrownBy(() -> new Rounds(-1)).isInstanceOf(IllegalArgumentException.class);
     }
 }
