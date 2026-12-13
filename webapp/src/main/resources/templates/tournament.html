@@ -1,0 +1,29 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<main>
+<h1 th:text="${t.name}">Tournament</h1>
+<nav>
+  <a data-testid="standings-link" th:href="@{/tournaments/{id}/standings(id=${id})}">Standings</a>
+  <a th:href="@{/tournaments/{id}/log(id=${id})}">Log</a>
+  <a th:href="@{/tournaments/{id}/trf(id=${id})}">TRF</a>
+</nav>
+<ul>
+  <li th:each="p : ${t.participants}" th:text="${p.name().value()} + ' (' + ${p.rating()} + ')'">Player</li>
+</ul>
+<ul>
+  <li th:each="r : ${t.rounds}"><a th:href="@{/tournaments/{id}/rounds/{r}(id=${id},r=${r})}" th:text="'Round ' + ${r}">Round</a></li>
+</ul>
+<form th:if="${t.preparing}" method="post" th:action="@{/tournaments/{id}/players(id=${id})}">
+  <input name="name" data-testid="player-name" placeholder="Name">
+  <input name="rating" type="number" data-testid="player-rating" placeholder="Rating">
+  <button type="submit" data-testid="add-player">Add player</button>
+</form>
+<p th:if="${t.incompleteMessage.isPresent()}" data-testid="round-incomplete" th:text="${t.incompleteMessage.get()}"></p>
+<form method="post" th:action="@{/tournaments/{id}/rounds(id=${id})}">
+  <button type="submit" data-testid="pair-next-round" th:disabled="${!t.canPair}">Pair next round</button>
+</form>
+</main>
+</body>
+</html>

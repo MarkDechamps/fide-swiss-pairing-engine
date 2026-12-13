@@ -1,11 +1,13 @@
 package io.github.markdechamps.arbiter;
 
 import io.github.markdechamps.arbiter.adapter.persistence.InMemoryAppInfoAdapter;
+import io.github.markdechamps.arbiter.adapter.persistence.InMemoryTournamentAdapter;
 import io.github.markdechamps.arbiter.application.AppInfoPort;
 import io.github.markdechamps.arbiter.application.CreateTournament;
 import io.github.markdechamps.arbiter.application.GetAppInfo;
 import io.github.markdechamps.arbiter.application.ListTournaments;
 import io.github.markdechamps.arbiter.application.ProfileCatalogue;
+import io.github.markdechamps.arbiter.application.RunTournament;
 import io.github.markdechamps.arbiter.application.TournamentLog;
 import io.github.markdechamps.arbiter.application.TournamentRepository;
 import java.time.Clock;
@@ -27,6 +29,16 @@ public class ArbiterApplication {
     @Bean
     GetAppInfo getAppInfo(AppInfoPort port) {
         return new GetAppInfo(port);
+    }
+
+    @Bean
+    TournamentRepository tournamentRepository() {
+        return new InMemoryTournamentAdapter();
+    }
+
+    @Bean
+    RunTournament runTournament(TournamentRepository repository) {
+        return new RunTournament(repository);
     }
 
     @Bean

@@ -3,7 +3,7 @@
 <body>
 <form th:fragment="form" method="post" action="/tournaments">
   <p>
-    <label>Name <input type="text" name="name" th:value="${values['name']}"></label>
+    <label>Name <input type="text" name="name" data-testid="tournament-name" th:value="${values['name']}"></label>
     <span data-testid="error-name" th:if="${errors['name']}" th:text="${errors['name']}"></span>
   </p>
   <p>
@@ -25,10 +25,11 @@
     <span data-testid="error-profile" th:if="${errors['profile']}" th:text="${errors['profile']}"></span>
   </p>
   <p>
-    <label>Rounds <input type="text" name="rounds" inputmode="numeric" th:value="${values['rounds']}"></label>
+    <label>Rounds <input type="text" name="rounds" data-testid="tournament-rounds" inputmode="numeric" th:value="${values['rounds']}"></label>
     <span data-testid="error-rounds" th:if="${errors['rounds']}" th:text="${errors['rounds']}"></span>
   </p>
   <button type="submit">Create tournament</button>
+  <button type="submit" data-testid="create-tournament" formaction="/tournaments?open=1">Create and register players</button>
 </form>
 </body>
 </html>
