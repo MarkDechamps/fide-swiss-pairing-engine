@@ -86,7 +86,8 @@ public class TournamentController {
         boolean fragment = htmx != null;
         if (result.errors().isEmpty()) {
             if (open != null) {
-                TournamentId id = run.create(name, Integer.parseInt(rounds.strip()));
+                TournamentId id = result.tournament().id();
+                run.create(id, name, Integer.parseInt(rounds.strip()));
                 return new ModelAndView("redirect:/tournaments/" + id.value(), HttpStatus.SEE_OTHER);
             }
             if (fragment) {

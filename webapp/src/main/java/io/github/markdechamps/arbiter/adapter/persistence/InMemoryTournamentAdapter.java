@@ -33,9 +33,14 @@ public class InMemoryTournamentAdapter implements TournamentRepository {
     @Override
     public TournamentId add(io.github.markdechamps.fideswiss.tournament.Tournament tournament) {
         TournamentId id = new TournamentId(UUID.randomUUID());
+        add(id, tournament);
+        return id;
+    }
+
+    @Override
+    public void add(TournamentId id, io.github.markdechamps.fideswiss.tournament.Tournament tournament) {
         tournaments.put(id, tournament);
         names.put(id, "Tournament " + id.value());
-        return id;
     }
 
     @Override

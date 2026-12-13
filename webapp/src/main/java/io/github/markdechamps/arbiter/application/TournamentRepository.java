@@ -21,6 +21,10 @@ public interface TournamentRepository {
         throw new UnsupportedOperationException();
     }
 
+    default void add(TournamentId id, io.github.markdechamps.fideswiss.tournament.Tournament tournament) {
+        throw new UnsupportedOperationException();
+    }
+
     default Optional<io.github.markdechamps.fideswiss.tournament.Tournament> find(TournamentId id) {
         throw new UnsupportedOperationException();
     }

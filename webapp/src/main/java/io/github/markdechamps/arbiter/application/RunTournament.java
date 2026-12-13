@@ -47,18 +47,22 @@ public class RunTournament {
         this.repository = repository;
     }
 
-    public synchronized TournamentId create(String name, int rounds) {
+    public synchronized boolean exists(TournamentId id) {
+        return repository.find(id).isPresent();
+    }
+
+    /** Starts running the listed tournament {@code id}, so the list and the run are one tournament. */
+    public synchronized void create(TournamentId id, String name, int rounds) {
         Tournament tournament;
         try {
             tournament = Tournament.of(Profiles.individualSwiss(NumberOfRounds.of(rounds)), List.of());
         } catch (IllegalArgumentException | SwissPairingException e) {
             throw new RejectedException(e.getMessage());
         }
-        TournamentId id = repository.add(tournament);
+        repository.add(id, tournament);
         if (name != null && !name.isBlank()) {
             repository.rename(id, name.trim());
         }
-        return id;
     }
 
     public synchronized void addPlayer(TournamentId id, String name, int rating) {
