@@ -1,0 +1,24 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<main>
+<h1>Standings</h1>
+<a th:href="@{/tournaments/{id}(id=${id})}">Tournament</a>
+<table>
+  <tr>
+    <th data-testid="col-rank">Rank</th>
+    <th data-testid="col-name">Name</th>
+    <th data-testid="col-score">Score</th>
+    <th th:each="c, i : ${standings.tieBreakList().codes()}" th:attr="data-testid='col-tiebreak-' + ${i.index}" th:text="${c}"></th>
+  </tr>
+  <tr th:each="s : ${standings.ranked()}" data-testid="standing-row">
+    <td data-testid="cell-rank" th:text="${s.rank()}"></td>
+    <td data-testid="cell-name" th:text="${s.participant().name().value()}"></td>
+    <td data-testid="cell-score" th:text="${s.score()}"></td>
+    <td th:each="c, i : ${standings.tieBreakList().codes()}" th:attr="data-testid='cell-tiebreak-' + ${i.index}" th:text="${s.tieBreakValues().get(i.index)}"></td>
+  </tr>
+</table>
+</main>
+</body>
+</html>

@@ -10,6 +10,7 @@ import io.github.markdechamps.arbiter.application.RemovePlayer;
 import io.github.markdechamps.arbiter.application.GetAppInfo;
 import io.github.markdechamps.arbiter.application.ListTournaments;
 import io.github.markdechamps.arbiter.application.ProfileCatalogue;
+import io.github.markdechamps.arbiter.application.RunTournament;
 import io.github.markdechamps.arbiter.application.TournamentLog;
 import io.github.markdechamps.arbiter.application.TournamentPort;
 import io.github.markdechamps.arbiter.application.TournamentRepository;
@@ -52,6 +53,12 @@ public class ArbiterApplication {
     @Bean
     RemovePlayer removePlayer(TournamentPort tournaments, ClockPort clock, TournamentLog log) {
         return new RemovePlayer(tournaments, clock, log);
+    }
+
+    @Bean
+    RunTournament runTournament(TournamentRepository repository) {
+        return new RunTournament(repository);
+
     }
 
     @Bean

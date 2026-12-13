@@ -303,7 +303,7 @@ public final class TrfTournament {
                         BoardNumber.of(boards.size() + 1),
                         id,
                         opponent,
-                        outcomeOf(cell.result(), opponentCell.result())));
+                        MatchColumns.gameOf(cell.result(), opponentCell.result())));
             }
         }
         return Round.of(RoundNumber.of(round), boards, byes);

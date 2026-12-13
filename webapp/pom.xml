@@ -103,11 +103,40 @@
                 <artifactId>build-helper-maven-plugin</artifactId>
                 <executions>
                     <execution>
+                        <!-- trf is compiled from source so only core must be installed. -->
+                        <id>add-trf-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>add-source</goal></goals>
+                        <configuration>
+                            <sources><source>${project.build.directory}/trf-sources</source></sources>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>reserve-port</id>
                         <phase>process-resources</phase>
                         <goals><goal>reserve-network-port</goal></goals>
                         <configuration>
                             <portNames><portName>webapp.port</portName></portNames>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-trf-sources</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>copy-resources</goal></goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/trf-sources</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.basedir}/../trf/src/main/java</directory>
+                                    <excludes><exclude>module-info.java</exclude></excludes>
+                                </resource>
+                            </resources>
                         </configuration>
                     </execution>
                 </executions>
@@ -125,6 +154,7 @@
                 </executions>
                 <configuration>
                     <argLine>-Djava.io.tmpdir=${project.build.directory}</argLine>
+                    <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                     <systemPropertyVariables>
                         <webapp.port>${webapp.port}</webapp.port>
                     </systemPropertyVariables>
