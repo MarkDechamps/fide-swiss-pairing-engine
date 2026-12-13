@@ -41,8 +41,8 @@ class PlayersIT {
     }
 
     @Test
-    @Tag("AC-7")
-    void AC_7_players_added_out_of_order_with_enter_are_listed_by_rating_then_name() {
+    @Tag("AC-14")
+    void AC_14_players_added_out_of_order_with_enter_are_listed_by_rating_then_name() {
         String port = System.getProperty("webapp.port");
         assertThat(port).as("webapp.port set by failsafe").isNotBlank();
         String run = UUID.randomUUID().toString().substring(0, 6);
@@ -73,8 +73,8 @@ class PlayersIT {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_after_a_successful_add_the_form_is_empty_and_focus_is_on_the_name_field() {
+    @Tag("AC-10")
+    void AC_10_after_a_successful_add_the_form_is_empty_and_focus_is_on_the_name_field() {
         String port = System.getProperty("webapp.port");
         assertThat(port).as("webapp.port set by failsafe").isNotBlank();
         String name = "Focus" + UUID.randomUUID().toString().substring(0, 6);
