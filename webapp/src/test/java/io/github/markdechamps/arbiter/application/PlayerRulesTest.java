@@ -77,8 +77,8 @@ class PlayerRulesTest {
     }
 
     @Test
-    @Tag("AC-4")
-    void AC_4_players_are_listed_by_rating_descending_then_name_with_unrated_last() {
+    @Tag("AC-8")
+    void AC_8_players_are_listed_by_rating_descending_then_name_with_unrated_last() {
         register.execute(details("Zed", "", "1500"));
         register.execute(details("Nobody", "", ""));
         register.execute(details("Top", "", "2100"));
