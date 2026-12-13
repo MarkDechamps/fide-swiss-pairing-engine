@@ -18,8 +18,7 @@ class InMemoryTournamentAdapterTest {
     }
 
     @Test
-    @Tag("AC-5")
-    void AC_5_a_saved_tournament_is_the_current_one() {
+    void a_saved_tournament_is_the_current_one() {
         InMemoryTournamentAdapter adapter = new InMemoryTournamentAdapter();
         Tournament running = Tournament.inLifecycle(Lifecycle.RUNNING);
 
