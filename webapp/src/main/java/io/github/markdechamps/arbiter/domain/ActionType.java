@@ -9,5 +9,6 @@ public enum ActionType {
     ROUND_PUBLISHED,
     ROUND_UNPUBLISHED,
     ROUND_REPAIRED,
+    SETTINGS_CHANGED,
     RESULT_ENTERED
 }

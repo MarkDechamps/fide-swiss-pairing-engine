@@ -84,8 +84,8 @@ public class ArbiterApplication {
     }
 
     @Bean
-    ChangeSettings changeSettings(TournamentRepository repository) {
-        return new ChangeSettings(repository);
+    ChangeSettings changeSettings(TournamentRepository repository, Clock clock) {
+        return new ChangeSettings(repository, clock);
     }
 
     @Bean

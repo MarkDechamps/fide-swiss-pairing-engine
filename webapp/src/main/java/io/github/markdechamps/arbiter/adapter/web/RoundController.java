@@ -71,9 +71,10 @@ public class RoundController {
             Model model) {
         Adjustment adjustment =
                 switch (type) {
-                    case "swap-opponents" -> new Adjustment.SwapOpponents(boardA, boardB);
-                    case "swap-colours" -> new Adjustment.SwapColours(board);
-                    case "change-bye" -> new Adjustment.ChangeBye(ParticipantId.of(bye));
+                    case "swap-opponents" -> new Adjustment.SwapOpponents(
+                            required(boardA, "board A"), required(boardB, "board B"));
+                    case "swap-colours" -> new Adjustment.SwapColours(required(board, "board"));
+                    case "change-bye" -> new Adjustment.ChangeBye(ParticipantId.of(required(bye, "bye")));
                     default -> throw new IllegalArgumentException("Unknown change: " + type);
                 };
         AdjustmentResult result = adjustProposedRound.execute(adjustment, new Acknowledgement(acknowledge, reason));
@@ -111,6 +112,13 @@ public class RoundController {
     public String refused(RuntimeException e, Model model) {
         model.addAttribute("error", e.getMessage());
         return page(model);
+    }
+
+    private static <T> T required(T value, String field) {
+        if (value == null || value.toString().isBlank()) {
+            throw new IllegalArgumentException("Fill in the " + field + " to make this change");
+        }
+        return value;
     }
 
     private static List<String> describe(AdjustmentResult result) {

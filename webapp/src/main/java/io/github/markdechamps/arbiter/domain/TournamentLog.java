@@ -16,14 +16,14 @@ public final class TournamentLog {
     private final boolean published;
     private final boolean hasResults;
 
-    private TournamentLog(Tournament tournament, List<LogEntry> entries) {
-        this.tournament = tournament;
+    private TournamentLog(Tournament initial, List<LogEntry> entries) {
         this.entries = List.copyOf(entries);
 
         Optional<RoundState> state = Optional.empty();
         Optional<ProposedPairing> pairing = Optional.empty();
         boolean everPublished = false;
         boolean results = false;
+        TournamentSettings settings = initial.settings();
         for (LogEntry entry : entries) {
             if (entry.pairing().isPresent()) {
                 pairing = entry.pairing();
@@ -34,9 +34,11 @@ public final class TournamentLog {
                     everPublished = true;
                 }
                 case RESULT_ENTERED -> results = true;
+                case SETTINGS_CHANGED -> settings = entry.settings().orElseThrow();
                 default -> state = Optional.of(RoundState.PROPOSED);
             }
         }
+        this.tournament = Tournament.of(settings, initial.participants());
         this.roundState = state;
         this.currentPairing = pairing;
         this.published = everPublished;
@@ -51,11 +53,6 @@ public final class TournamentLog {
         List<LogEntry> appended = new ArrayList<>(entries);
         appended.add(entry);
         return new TournamentLog(tournament, appended);
-    }
-
-    /** The same log with other settings; the settings are not an Arbiter Action, so nothing is appended. */
-    public TournamentLog withSettings(TournamentSettings settings) {
-        return new TournamentLog(Tournament.of(settings, tournament.participants()), entries);
     }
 
     public List<LogEntry> entries() {
